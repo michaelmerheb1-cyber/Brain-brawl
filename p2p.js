@@ -25,12 +25,12 @@ window.BB_P2P=(function(){
   const r=mkRoom();const peer=new Peer(PREFIX+code,OPTS);r.peer=peer;await opened(peer,15000);
   const send=()=>{for(const o of r.others.values())safeSend(o.c,{t:"p",p:r.me})};
   peer.on("disconnected",()=>{if(r.state!=="left")setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
-  peer.on("connection",c=>{const o={c,p:{}};r.others.set(c.peer,o);
+  peer.on("connection",c=>{const o={c,p:{},last:Date.now()};r.others.set(c.peer,o);
    c.on("open",()=>safeSend(c,{t:"p",p:r.me}));
-   c.on("data",d=>{if(d&&d.t==="p"&&d.p&&typeof d.p==="object"){o.p=Object.freeze(Object.assign({},d.p));r.notify()}else if(d&&d.t==="ping")safeSend(c,{t:"pong"})});
+   c.on("data",d=>{o.last=Date.now();if(!r.others.has(c.peer)&&c.open)r.others.set(c.peer,o);if(d&&d.t==="p"&&d.p&&typeof d.p==="object"){o.p=Object.freeze(Object.assign({},d.p));r.notify()}else if(d&&d.t==="ping")safeSend(c,{t:"pong"})});
    const gone=()=>{if(r.others.get(c.peer)===o){r.others.delete(c.peer);r.notify()}};c.on("close",gone);c.on("error",gone)});
   /* drop phones that stopped answering pings */
-  setInterval(()=>{for(const [id,o] of r.others){if(o.c&&!o.c.open){r.others.delete(id);r.notify()}}},4000);
+  setInterval(()=>{for(const [id,o] of r.others){if(o.c&&(!o.c.open||Date.now()-o.last>13000)){r.others.delete(id);r.notify()}}},2000);
   r.api.presence=patch=>{r.me=Object.freeze(Object.assign({},r.me,patch));send();return Promise.resolve()};
   return r.api;
  }
