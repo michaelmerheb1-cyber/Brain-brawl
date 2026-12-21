@@ -320,6 +320,18 @@ body.m .screen:has(#track) .btn{min-height:38px;padding:6px 16px;font-size:14px}
 body.m .pod .blk{max-height:18cqh}
 body.m .pod .who{font-size:14px}
 body.m .pod .pts{font-size:12px}
+/* very short views (Safari with the address bar): leaderboard and podium squeeze */
+@container (max-height:360px){
+ body.m .board{gap:3px;margin:2px auto!important}
+ body.m .br{padding:3px 10px;min-height:0}
+ body.m .br .av{width:26px;height:26px;font-size:13px}
+ body.m .br .sc{font-size:18px}
+ body.m .screen>h2,body.m .center>h2{font-size:clamp(16px,7cqh,24px);margin:2px 0}
+ body.m .pod .blk{max-height:13cqh;font-size:20px}
+ body.m .podium{margin:2px 0}
+ body.m .center .row .btn{min-height:36px;padding:4px 16px;font-size:14px}
+ body.m .screen>.btn.big{min-height:38px;padding:4px 18px;font-size:15px;margin-top:4px}
+}
 
 </style>
 </head>
