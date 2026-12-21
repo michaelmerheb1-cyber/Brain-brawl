@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){try{var s=Math.min(screen.width,screen.height),q=location.search;if(s<=540&&matchMedia("(pointer:coarse)").matches&&!/[?&]join=/.test(q)&&!sessionStorage.getItem("bb_join"))location.replace("mobile.html"+q+location.hash)}catch(e){}})()</script>
+<script>(function(){try{var s=Math.min(screen.width,screen.height),q=location.search;if(s<=540&&matchMedia("(pointer:coarse)").matches&&!/[?&]join=/.test(q)&&!sessionStorage.getItem("bb_join"))location.replace("mobile.html"+(q?q+"&":"?")+"v=1797825848"+location.hash)}catch(e){}})()</script>
 <meta charset="utf-8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Brain Brawl</title>
@@ -170,36 +170,53 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
 </header>
 <main id="app"><div class="screen"><h2>Loading questions…</h2></div></main>
 <canvas id="cf"></canvas>
-<script src="peerjs.min.js"></script>
-<script src="p2p.js"></script>
-<script src="qr.js"></script>
-<script src="q1.js"></script>
-<script src="q2.js"></script>
-<script src="q3.js"></script>
-<script src="q4.js"></script>
-<script src="q5a.js"></script>
-<script src="q5b.js"></script>
-<script src="q5c.js"></script>
-<script src="q6a.js"></script>
-<script src="q6b.js"></script>
-<script src="q6c.js"></script>
-<script src="q7a.js"></script>
-<script src="q7b.js"></script>
-<script src="lotr_fel.js"></script>
-<script src="lotr_war.js"></script>
-<script src="lotr_geo.js"></script>
-<script src="lotr_lore.js"></script>
-<script src="lotr_film.js"></script>
+<script src="peerjs.min.js?v=1797825848"></script>
+<script src="p2p.js?v=1797825848"></script>
+<script src="qr.js?v=1797825848"></script>
+<script src="q1.js?v=1797825848"></script>
+<script src="q2.js?v=1797825848"></script>
+<script src="q3.js?v=1797825848"></script>
+<script src="q4.js?v=1797825848"></script>
+<script src="q5a.js?v=1797825848"></script>
+<script src="q5b.js?v=1797825848"></script>
+<script src="q5c.js?v=1797825848"></script>
+<script src="q6a.js?v=1797825848"></script>
+<script src="q6b.js?v=1797825848"></script>
+<script src="q6c.js?v=1797825848"></script>
+<script src="q7a.js?v=1797825848"></script>
+<script src="q7b.js?v=1797825848"></script>
+<script src="lotr_fel.js?v=1797825848"></script>
+<script src="lotr_war.js?v=1797825848"></script>
+<script src="lotr_geo.js?v=1797825848"></script>
+<script src="lotr_lore.js?v=1797825848"></script>
+<script src="lotr_film.js?v=1797825848"></script>
+<script src="mv_film.js?v=1797825848"></script>
+<script src="mv_hero.js?v=1797825848"></script>
+<script src="mv_vil.js?v=1797825848"></script>
+<script src="mv_comic.js?v=1797825848"></script>
+<script src="mv_xmen.js?v=1797825848"></script>
+<script src="dc_bat.js?v=1797825848"></script>
+<script src="dc_jl.js?v=1797825848"></script>
+<script src="dc_vil.js?v=1797825848"></script>
+<script src="dc_film.js?v=1797825848"></script>
+<script src="dc_comic.js?v=1797825848"></script>
+<script src="an_shonen.js?v=1797825848"></script>
+<script src="an_dark.js?v=1797825848"></script>
+<script src="an_film.js?v=1797825848"></script>
+<script src="an_new.js?v=1797825848"></script>
+<script src="an_ind.js?v=1797825848"></script>
 <script>
 {
 const QB=window.QB||{};const MOBILE=!!window.BB_MOBILE;if(MOBILE)document.body.classList.add("m");
 const CATS=[
  ["gen","General Knowledge","#ff6b4a"],["geo","Geography","#11a37f"],["cap","Capitals & Flags","#0f8fd6"],["his","History","#b8742a"],
  ["sci","Science","#16a9c9"],["space","Space","#5b4bd8"],["mov","Movies","#e2364e"],["tv","TV Shows","#d4508f"],
- ["mus","Music","#ef5da8"],["spo","Sports","#2f9e44"],["vg","Video Games","#7a3cf0"],["ani","Anime & Manga","#f0517a"],
+ ["mus","Music","#ef5da8"],["spo","Sports","#2f9e44"],["vg","Video Games","#7a3cf0"],
  ["pop","Pop Culture & News 2025–26","#ff8a00"],["food","Food & Drink","#e8590c"],["ani2","Animals","#5c940d"],["tech","Tech & Internet","#1c7ed6"],
- ["marvel","Marvel & MCU","#e62429"],["dc","DC Comics & Films","#0476f2"],
- ["lotr_fel","LOTR: Hobbits & Fellowship","#5f8a2e"],["lotr_war","LOTR: Battles & Villains","#8f2323"],["lotr_geo","LOTR: Places of Middle-earth","#2f7d6d"],["lotr_lore","LOTR: Rings, Elves & Lore","#b8901f"],["lotr_film","LOTR: Films & Shows","#54459e"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"]
+  ["lotr_fel","LOTR: Hobbits & Fellowship","#5f8a2e"],["lotr_war","LOTR: Battles & Villains","#8f2323"],["lotr_geo","LOTR: Places of Middle-earth","#2f7d6d"],["lotr_lore","LOTR: Rings, Elves & Lore","#b8901f"],["lotr_film","LOTR: Films & Shows","#54459e"],
+ ["mv_film","Marvel: MCU Movies","#e62429"],["mv_hero","Marvel: Heroes & Powers","#c81d3a"],["mv_vil","Marvel: Villains","#8a1424"],["mv_comic","Marvel: Comics History","#d9480f"],["mv_xmen","Marvel: X-Men, Spider-Verse & TV","#e8800c"],
+ ["dc_bat","DC: Batman & Gotham","#3a3d5c"],["dc_jl","DC: Superman & Justice League","#1c5fd6"],["dc_vil","DC: Villains","#5c2a9d"],["dc_film","DC: Movies & Shows","#0b7a9e"],["dc_comic","DC: Comics History","#3949ab"],
+ ["an_shonen","Anime: Shonen Legends","#f0517a"],["an_dark","Anime: Dark & Epic","#7a2e52"],["an_film","Anime: Ghibli & Films","#2f9e60"],["an_new","Anime: 2020s Hits","#d6336c"],["an_ind","Anime: Creators & Studios","#a61e4d"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"]
 ].filter(c=>(QB[c[0]]||[]).length+(window.QH&&window.QH[c[0]]||[]).length);
 const QH=window.QH||{};
 const BANK=Object.fromEntries(CATS.map(c=>[c[0],[...(QB[c[0]]||[]).map(s=>({s,d:1})),...(QH[c[0]]||[]).map(s=>{const p=s.split("|");return{s:p.slice(0,5).join("|"),d:+p[5]===3?3:2}})]]));
@@ -324,6 +341,7 @@ function setup(){
   ${CATS.map(c=>`<button class="cat ${S.cats.has(c[0])?"":"off"}" data-k="${c[0]}" style="--c:${c[2]}"><span class="nm">${esc(c[1])}</span><span class="ct">${BANK[c[0]].filter(inDiff).length} questions</span><span class="ck">✓</span></button>`).join("")}
  </div>
  <div class="panel">
+  <div class="row qp" id="qp"><span class="lbl" style="margin:0">Quick picks</span>${[["lotr_","Lord of the Rings"],["mv_","Marvel"],["dc_","DC"],["an_","Anime"]].map(([g,l])=>`<button class="chip" data-g="${g}">${l}</button>`).join("")}</div>
   ${S.mode==="jeop"||S.mode==="solo"?"":S.mode==="local"?`<div class="lbl">Rounds (one question per player each round)</div>
   <div class="row" id="rRow">${[3,5,8,10].map(v=>`<button class="chip ${S.rounds==v?"on":""}" data-v="${v}">${v}</button>`).join("")}</div>`:`<div class="lbl">${S.mode==="race"?"Questions per player":"Questions per game"}</div>
   <div class="row" id="nRow">${[10,15,20,30].map(v=>`<button class="chip ${S.n==v?"on":""}" data-v="${v}">${v}</button>`).join("")}</div>`}
@@ -344,6 +362,7 @@ function setup(){
   $("#go").textContent=multi&&localNames.length<1?"Add a player to start":!S.cats.size?"Pick a category":isNet?"Create room":"Start game";
   store.set("cats",[...S.cats]);
  };
+ document.querySelectorAll("#qp .chip").forEach(b=>b.onclick=()=>{S.cats=new Set(CATS.map(c=>c[0]).filter(k=>k.startsWith(b.dataset.g)));upd();const f=document.querySelector(`.cat[data-k^="${b.dataset.g}"]`);if(f)f.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"})});
  $("#all").onclick=()=>{if(S.cats.size===CATS.length)S.cats.clear();else CATS.forEach(c=>S.cats.add(c[0]));upd()};
  document.querySelectorAll(".cat[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.cats.has(k)?S.cats.delete(k):S.cats.add(k);upd()});
  const chipRow=(id,key)=>document.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{S[key]=+b.dataset.v;store.set(key,S[key]);document.querySelectorAll(`#${id} .chip`).forEach(x=>x.classList.toggle("on",x===b))});
