@@ -161,6 +161,15 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
 .mjc:disabled{opacity:.25;cursor:default}.mjc.on{background:var(--sun);color:#1b1b1b;opacity:1}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:420px;margin:16px auto}
 .pgrid .btn.pick{outline:4px solid #fff}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(6,10,80,.72);display:grid;place-items:center;padding:12px;overflow:auto}
+.sheetin{width:min(760px,100%);background:#1a2ad6;border:2px solid rgba(255,255,255,.2);border-radius:24px;padding:18px 22px;box-shadow:0 12px 0 rgba(0,0,0,.3);animation:pop .3s}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.stest{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;padding-top:14px;border-top:2px solid rgba(255,255,255,.15)}
+.stest ol{margin:6px 0 10px;padding-left:20px;font-size:14px}
+@media(max-width:560px){body:not(.m) .sgrid{grid-template-columns:minmax(0,1fr);gap:4px}body:not(.m) .sgrid .seg{margin-bottom:8px}}
 /* ===== mobile landscape (pass the phone) ===== */
 body.m{height:100dvh;width:100vw;overflow:hidden;container-type:size}
 body.m header{height:38px;padding:max(2px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 2px max(14px,env(safe-area-inset-left));gap:8px}
@@ -336,6 +345,14 @@ body.m .pod .pts{font-size:12px}
  body.m .screen>.btn.big{min-height:38px;padding:4px 18px;font-size:15px;margin-top:4px}
 }
 
+/* settings sheet: fits a sideways phone */
+body.m .sheet{padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}
+body.m .sheetin{padding:8px 16px;border-radius:18px;max-height:100%;overflow:auto}
+body.m .shead{margin-bottom:4px}body.m .shead h2{font-size:20px}body.m .shead .btn{min-height:38px;padding:4px 20px;font-size:15px}
+body.m .sgrid{gap:5px 14px;font-size:14px}body.m .sheet .chip{min-height:36px;padding:3px 13px;font-size:14px}
+body.m .stest{margin-top:8px;padding-top:8px;gap:6px 12px;font-size:14px}body.m .stest .btn{min-height:40px;padding:4px 20px;font-size:15px}
+body.m .stest ol{font-size:12.5px;margin:2px 0 6px;line-height:1.3}
+
 </style>
 </head>
 <body>
@@ -346,49 +363,50 @@ body.m .pod .pts{font-size:12px}
   <span class="sp"></span>
   <button class="icon" id="fs" hidden aria-label="Full screen" title="Full screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="icon" id="upd" hidden aria-label="Reload the latest version" title="Reload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
-  <button class="icon" id="mus" aria-label="Music on or off" title="Music"></button>
+  <button class="icon" id="cog" aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   <button class="icon" id="mute" aria-label="Sound on or off" title="Sound"></button>
   
 </header>
 <main id="app"><div class="screen"><h2>Loading questions…</h2></div></main>
 <canvas id="cf"></canvas>
+<script>window.BB_SNDV="024dd672";window.BB_VER="1797894685"</script>
+<script src="peerjs.min.js?v=1797894685"></script>
+<script src="p2p.js?v=1797894685"></script>
+<script src="qr.js?v=1797894685"></script>
+<script src="sound.js?v=1797894685"></script>
 <script>window.BB_MOBILE=true</script>
-<script>window.BB_VER="1797827544"</script>
-<script src="peerjs.min.js?v=1797827544"></script>
-<script src="p2p.js?v=1797827544"></script>
-<script src="qr.js?v=1797827544"></script>
-<script src="q1.js?v=1797827544"></script>
-<script src="q2.js?v=1797827544"></script>
-<script src="q3.js?v=1797827544"></script>
-<script src="q4.js?v=1797827544"></script>
-<script src="q5a.js?v=1797827544"></script>
-<script src="q5b.js?v=1797827544"></script>
-<script src="q5c.js?v=1797827544"></script>
-<script src="q6a.js?v=1797827544"></script>
-<script src="q6b.js?v=1797827544"></script>
-<script src="q6c.js?v=1797827544"></script>
-<script src="q7a.js?v=1797827544"></script>
-<script src="q7b.js?v=1797827544"></script>
-<script src="lotr_fel.js?v=1797827544"></script>
-<script src="lotr_war.js?v=1797827544"></script>
-<script src="lotr_geo.js?v=1797827544"></script>
-<script src="lotr_lore.js?v=1797827544"></script>
-<script src="lotr_film.js?v=1797827544"></script>
-<script src="mv_film.js?v=1797827544"></script>
-<script src="mv_hero.js?v=1797827544"></script>
-<script src="mv_vil.js?v=1797827544"></script>
-<script src="mv_comic.js?v=1797827544"></script>
-<script src="mv_xmen.js?v=1797827544"></script>
-<script src="dc_bat.js?v=1797827544"></script>
-<script src="dc_jl.js?v=1797827544"></script>
-<script src="dc_vil.js?v=1797827544"></script>
-<script src="dc_film.js?v=1797827544"></script>
-<script src="dc_comic.js?v=1797827544"></script>
-<script src="an_shonen.js?v=1797827544"></script>
-<script src="an_dark.js?v=1797827544"></script>
-<script src="an_film.js?v=1797827544"></script>
-<script src="an_new.js?v=1797827544"></script>
-<script src="an_ind.js?v=1797827544"></script>
+<script src="q1.js?v=1797894685"></script>
+<script src="q2.js?v=1797894685"></script>
+<script src="q3.js?v=1797894685"></script>
+<script src="q4.js?v=1797894685"></script>
+<script src="q5a.js?v=1797894685"></script>
+<script src="q5b.js?v=1797894685"></script>
+<script src="q5c.js?v=1797894685"></script>
+<script src="q6a.js?v=1797894685"></script>
+<script src="q6b.js?v=1797894685"></script>
+<script src="q6c.js?v=1797894685"></script>
+<script src="q7a.js?v=1797894685"></script>
+<script src="q7b.js?v=1797894685"></script>
+<script src="lotr_fel.js?v=1797894685"></script>
+<script src="lotr_war.js?v=1797894685"></script>
+<script src="lotr_geo.js?v=1797894685"></script>
+<script src="lotr_lore.js?v=1797894685"></script>
+<script src="lotr_film.js?v=1797894685"></script>
+<script src="mv_film.js?v=1797894685"></script>
+<script src="mv_hero.js?v=1797894685"></script>
+<script src="mv_vil.js?v=1797894685"></script>
+<script src="mv_comic.js?v=1797894685"></script>
+<script src="mv_xmen.js?v=1797894685"></script>
+<script src="dc_bat.js?v=1797894685"></script>
+<script src="dc_jl.js?v=1797894685"></script>
+<script src="dc_vil.js?v=1797894685"></script>
+<script src="dc_film.js?v=1797894685"></script>
+<script src="dc_comic.js?v=1797894685"></script>
+<script src="an_shonen.js?v=1797894685"></script>
+<script src="an_dark.js?v=1797894685"></script>
+<script src="an_film.js?v=1797894685"></script>
+<script src="an_new.js?v=1797894685"></script>
+<script src="an_ind.js?v=1797894685"></script>
 <script>
 {
 const QB=window.QB||{};const MOBILE=!!window.BB_MOBILE;if(MOBILE)document.body.classList.add("m");
@@ -412,7 +430,7 @@ const inDiff=o=>S.mode==="jeop"?true:S.diff==="hard"?o.d===3:o.d===1;
 const COLORS=["#ff5a4e","#ffb627","#12b5a0","#e83fbf","#5b4bd8","#1c7ed6","#2f9e44","#ff8a00","#c2255c","#16a9c9","#a0522d","#7a3cf0"];
 const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 5 36 34H4z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="4" fill="#fff"/></svg>'];
 const $=s=>document.querySelector(s);
-function hot(sec){const t=document.querySelector(".timer");const h=sec<=5&&sec>0;if(t)t.classList.toggle("hot",h);if(h)sfx.tick()}
+function hot(sec){const t=document.querySelector(".timer");const h=sec<=5&&sec>0;if(t)t.classList.toggle("hot",h);if(h&&(S.phase!=="player"||S.phoneTick))SND.tick(sec);else if(sec>5)SND.duck(false)}
 const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=()=>{try{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}catch(e){return Math.random()}};
@@ -425,45 +443,44 @@ const colorFor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0
 /* background shapes */
 $("#bgfx").innerHTML+=Array.from({length:14},(_,i)=>`<span style="left:${(i*73)%100}%;top:${(i*41)%100}%;animation-delay:-${i*1.3}s;width:${40+(i%4)*24}px;height:${40+(i%4)*24}px">${SHAPES[i%4]}</span>`).join("");
 
-/* sound */
-let muted=store.get("mute",false),actx=null;
-const setMuteIcon=()=>$("#mute").innerHTML=muted?'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6m0-6-5 6" stroke="#fff" stroke-width="2"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+/* sound: the engine is in sound.js, the files in snd/ */
+const SPK={on:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none"/></svg>',off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6m0-6-5 6" stroke="#fff" stroke-width="2"/></svg>'};
+const setMuteIcon=()=>{$("#mute").innerHTML=SND.cfg.mute?SPK.off:SPK.on;$("#mute").style.background=SND.cfg.mute?"#e03131":""};
 setMuteIcon();
+$("#mute").onclick=()=>{SND.set("mute",!SND.cfg.mute);setMuteIcon();SND.play("lock")};
+$("#cog").onclick=()=>openSettings();
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(b&&!b.disabled&&!b.matches(".an,.jc,.mjc,.pickc,#mute,[data-quiet]"))SND.play("tap",.7)},true);
 {const fsb=$("#fs"),de=document.documentElement;if(MOBILE&&document.fullscreenEnabled&&de.requestFullscreen){fsb.hidden=false;fsb.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else de.requestFullscreen({navigationUI:"hide"}).then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>{})}}}
-$("#mute").onclick=()=>{muted=!muted;store.set("mute",muted);setMuteIcon();beep(660,.08);muted?musStop():musMaybe()};
-/* original game-show loop, made in code (not anyone's soundtrack) */
-const MUS={on:store.get("music",true),playing:false,g:null,next:0,step:0,iv:null,noise:null};
-const setMusIcon=()=>{const b=$("#mus");if(b){b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l11-2v12" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg>';b.style.opacity=MUS.on?1:.45}};
-setMusIcon();
 /* site builds: reload button, and auto-update when a newer build is live (works in the home-screen app too) */
 if(window.BB_VER){const fresh=v=>{const u=new URL(location.href);u.searchParams.set("v",v||Date.now());location.replace(u.toString())};
  const ub=$("#upd");ub.hidden=false;ub.onclick=()=>fresh();
  const chk=()=>{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(/^[0-9]+$/.test(v)&&v!==window.BB_VER&&["home","setup",""].includes(S.phase)){let t="";try{t=sessionStorage.getItem("bb_upd")}catch(e){}if(t===v)return;try{sessionStorage.setItem("bb_upd",v)}catch(e){}fresh(v)}}).catch(()=>{})};
  setTimeout(chk,1200);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()})}
-$("#mus").onclick=()=>{MUS.on=!MUS.on;store.set("music",MUS.on);setMusIcon();MUS.on?musMaybe(true):musStop()};
-const hz=m=>440*Math.pow(2,(m-69)/12);
-const PROG=[[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]]];
-const LEAD=[72,76,79,76,72,76,79,84,69,72,76,72,69,72,76,81,65,69,72,69,65,69,72,77,67,71,74,71,67,71,74,79];
-const SPB=60/124/4;
-function musMaybe(force){if(force||["q","jq","jboard","njboard","njq","race","lobby","board","rev","jrev","njrev","pass","intro","fq","nfq","nfbet","fbet"].includes(S.phase))musStart()}
-function musStart(){if(!MUS.on||muted||MUS.playing)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==="suspended")c.resume();
- MUS.g=c.createGain();MUS.g.gain.setValueAtTime(0.0001,c.currentTime);MUS.g.gain.linearRampToValueAtTime(.08,c.currentTime+1.2);MUS.g.connect(c.destination);
- if(!MUS.noise){const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b}
- MUS.next=c.currentTime+.06;MUS.step=0;MUS.playing=true;MUS.iv=setInterval(musTick,25)}catch(e){}}
-function musStop(){if(!MUS.playing)return;MUS.playing=false;clearInterval(MUS.iv);try{const g=MUS.g;g.gain.setTargetAtTime(0.0001,actx.currentTime,.15);setTimeout(()=>{try{g.disconnect()}catch(e){}},900)}catch(e){}}
-function mTone(t,f,d,type,v){const c=actx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+d+.03)}
-function mNoise(t,d,v,hp){const c=actx,s=c.createBufferSource();s.buffer=MUS.noise;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(MUS.g);s.start(t);s.stop(t+d+.03)}
-function mKick(t){const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.2);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.22)}
-function musTick(){const c=actx;if(!c||!MUS.playing)return;try{while(MUS.next<c.currentTime+.15){const s=MUS.step%64,t=MUS.next,bar=Math.floor(s/16),b16=s%16,[root,ch]=PROG[bar];
- if(b16%4===0)mKick(t);
- if(b16===4||b16===12)mNoise(t,.13,.32,1400);
- if(b16%2===0)mNoise(t,.035,.1,7000);
- if(b16%2===0)mTone(t,hz(root-12+(b16%4===2?12:0)),.17,"triangle",.45);
- if(b16%4===2)ch.forEach(m=>mTone(t,hz(m),.1,"square",.045));
- if(b16%2===0&&Math.floor(MUS.step/64)%2===1)mTone(t,hz(LEAD[bar*8+b16/2]),.13,"sine",.11);
- MUS.next+=SPB;MUS.step++}}catch(e){}}
-function beep(f,d,type="sine",vol=.12,when=0){if(muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+when;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}catch(e){}}
-const sfx={ok(){beep(523,.12,"triangle");beep(784,.2,"triangle",.12,.1)},no(){beep(220,.25,"sawtooth",.07)},tick(){beep(988,.11,"square",.09)},go(){[392,523,659].forEach((f,i)=>beep(f,.15,"triangle",.1,i*.09))},win(){[523,659,784,1046].forEach((f,i)=>beep(f,.25,"triangle",.1,i*.12))}};
+const sfx={ok(){SND.play("ok")},no(){SND.play("no")},late(){SND.play("timeup")},win(){SND.music(null);SND.play("win");setTimeout(()=>{if(["end","player"].includes(S.phase))SND.music("menu")},2700)}};
+
+/* ---------- settings panel ---------- */
+let stopTest=null;
+function openSettings(){
+ closeSettings();const o=document.createElement("div");o.className="sheet";o.id="sheet";o.setAttribute("role","dialog");o.setAttribute("aria-label","Settings");document.body.append(o);
+ const seg=(k,opts)=>`<div class="seg" data-k="${k}">${opts.map(([v,l])=>`<button class="chip ${String(SND.cfg[k])===String(v)?"on":""}" data-v='${JSON.stringify(v)}' data-quiet>${l}</button>`).join("")}</div>`;
+ const draw=ask=>{const c=SND.cfg;o.innerHTML=`<div class="sheetin"><div class="shead"><h2>Settings</h2><button class="btn" id="sx">Done</button></div>
+  <div class="sgrid">
+   <span>All sound</span>${seg("mute",[[false,"On"],[true,"Off"]])}
+   <span>Music</span>${seg("mus",[[0,"Off"],[1,"Low"],[2,"Medium"],[3,"Loud"]])}
+   <span>Sound effects</span>${seg("fx",[[0,"Off"],[1,"Low"],[2,"Medium"],[3,"Loud"]])}
+   <span>Last 5 seconds countdown</span>${seg("cd",[[true,"On"],[false,"Off"]])}
+   <span>Sound type</span>${seg("eng",[["auto","Normal"],["backup","Backup"]])}
+  </div>
+  <div class="stest">${ask==="play"?`<b>Playing now: a fanfare, a right answer, then 3, 2, 1 and the buzzer…</b>`:ask==="ask"?`<b>Did you hear it?</b><button class="btn" id="ty">Yes</button><button class="btn alt" id="tn">No</button>`:ask==="yes"?`<b>Good. You're all set.</b><button class="btn alt" id="tst">Play it again</button>`:ask==="switched"?`<b>Switched to the backup sound. Try it once more.</b><button class="btn" id="tst">Test sound</button>`:ask==="help"?`<div><b>Still quiet? Check these, then test again:</b><ol><li>Press volume up on the side of the phone while the test plays.</li><li>Mirroring to a TV: turn up the TV too, and check that the TV isn't muted.</li><li>Headphones or a Bluetooth speaker connected? The sound is going there.</li><li>Close the game fully and open it again, or open it in Safari instead of from the home screen.</li></ol><button class="btn" id="tst">Test sound</button></div>`:`<button class="btn" id="tst">Test sound</button><span>Plays a fanfare, a right answer and the countdown.</span>`}</div></div>`;
+  $("#sx").onclick=closeSettings;
+  o.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{SND.set(g.dataset.k,JSON.parse(b.dataset.v));setMuteIcon();g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));SND.play(g.dataset.k==="fx"?"ok":g.dataset.k==="cd"?"tick3":"lock")}));
+  const run=()=>{if(c.mute)SND.set("mute",false);if(!c.fx)SND.set("fx",3);setMuteIcon();draw("play");stopTest=SND.test(()=>{stopTest=null;if($("#sheet"))draw("ask")})};
+  if($("#tst"))$("#tst").onclick=run;if($("#ty"))$("#ty").onclick=()=>draw("yes");
+  if($("#tn"))$("#tn").onclick=()=>{if(c.eng==="auto"){SND.set("eng","backup");draw("switched")}else draw("help")};
+ };
+ draw();o.onclick=e=>{if(e.target===o)closeSettings()};
+}
+function closeSettings(){if(stopTest){stopTest();stopTest=null}const o=$("#sheet");if(o)o.remove()}
 
 /* confetti */
 const cf=$("#cf"),cx=cf.getContext("2d");let parts=[],cfRun=false;
@@ -491,7 +508,7 @@ $("#home").onclick=()=>{leaveRoom();home()};
 
 /* ---------- home ---------- */
 function home(){
- S.phase="home";musStop();
+ S.phase="home";SND.joined(false);SND.music("menu");
  show(`<section class="hero">
   <div>
    <h1>Brain<b>Brawl</b></h1>
@@ -514,7 +531,7 @@ function home(){
 
 /* ---------- setup ---------- */
 function setup(){
- S.phase="setup";
+ S.phase="setup";SND.music("menu");
  const allOn=S.cats.size===CATS.length;
  const NET=P2P||!MOBILE;if(S.mode==="jeop"&&!NET)S.jnet=false;
  const isNet=S.mode==="party"||S.mode==="race"||(S.mode==="jeop"&&S.jnet);
@@ -562,7 +579,7 @@ function setup(){
   $("#addF").onsubmit=e=>{e.preventDefault();const v=$("#pname").value.trim().slice(0,16);if(v&&localNames.length<maxP){localNames.push(v);store.set("names",localNames);$("#pname").value="";drawP();upd()}};
   drawP();
  }
- $("#go").onclick=()=>{
+ $("#go").onclick=()=>{SND.fresh();
   if(isNet){S.lobbyFor=S.mode==="jeop"?"jeop":S.mode;return hostLobby()}
   leaveRoom();S.code=null;S.net=false;
   S.players=S.mode==="solo"?[mkPlayer("me","You")]:localNames.slice(0,maxP).map((n,i)=>mkPlayer("l"+i,n));
@@ -599,36 +616,36 @@ function points(ms,dur){return Math.round(1000*(1-.5*Math.min(ms,dur)/dur))}
 const hearts=()=>`<span class="pill" style="background:#fff;color:#e03131;letter-spacing:2px;font-size:16px" aria-label="${S.lives} lives">${"♥".repeat(Math.max(0,S.lives))}<span style="opacity:.25">${"♥".repeat(Math.max(0,3-S.lives))}</span></span>`;
 const scoreBar=cp=>`<div class="scorebar">${S.players.map(p=>`<span class="pl ${p===cp?"cur":""}"><span class="av" style="background:${colorFor(p.name)}">${initials(p.name)}</span>${esc(p.name)} <b>${p.score}</b>${p.hints!=null?` <small style="opacity:.6">${p.hints} hint${p.hints===1?"":"s"}</small>`:""}${p.streak>=2?` <small style="color:#e8590c;font-weight:800">${p.streak} in a row</small>`:""}</span>`).join("")}</div>`;
 function splash(big,small,ms,cb,col="var(--sun)"){show(`<div class="center" style="padding-top:14vh"><div class="dd" style="color:${col}">${big}</div><p style="font-size:20px;font-weight:700;max-width:40ch;margin:12px auto">${small}</p></div>`);setTimeout(cb,ms)}
-function fiftyFifty(Q){const wrong=shuffle([0,1,2,3].filter(i=>i!==Q.cor)).slice(0,2);document.querySelectorAll(".an").forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.classList.add("dim")}});beep(880,.1,"triangle")}
+function fiftyFifty(Q){const wrong=shuffle([0,1,2,3].filter(i=>i!==Q.cor)).slice(0,2);document.querySelectorAll(".an").forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.classList.add("dim")}});SND.play("hint")}
 
 /* ---------- game (solo / versus / couch / phones) ---------- */
 function startGame(){
- musStart();
+ SND.music("think");SND.play("start");
  S.i=0;S.lives=3;S.used=new Set();
  S.players.forEach(p=>Object.assign(p,{score:0,streak:0,best:0,gain:0,ok:null,correct:0,hints:null,ll:S.mode==="solo"?{fifty:1,skip:1,time:1}:S.mode==="local"?{fifty:1,time:1}:{}}));
  S.qs=S.mode==="local"?new Array(S.rounds*S.players.length).fill(null):buildQs();
- sfx.go();countdown(()=>askQ());
+ countdown(()=>askQ());
 }
-function countdown(cb){let n=3;const draw=()=>show(`<div class="center" style="padding-top:12vh"><div class="big-ok">${n||"Go!"}</div><p class="muted" style="font-size:18px">${S.mode==="party"?"Eyes on the big screen, answers on your phones":S.mode==="race"?"Everyone gets their own questions on their phone. Go fast!":S.mode==="solo"?"3 lives. Lifelines: 50:50, skip and +10 seconds. Every 5 in a row wins a life back.":S.mode==="local"?"Each turn, pick one of two categories. Everyone gets one 50:50 and one +10 seconds.":""}</p></div>`);draw();if(S.net)hostPush({ph:"count"});const iv=setInterval(()=>{n--;if(n<0){clearInterval(iv);cb();return}beep(n?600:900,.1,"triangle");draw()},800)}
+function countdown(cb){let n=3;const draw=()=>show(`<div class="center" style="padding-top:12vh"><div class="big-ok">${n||"Go!"}</div><p class="muted" style="font-size:18px">${S.mode==="party"?"Eyes on the big screen, answers on your phones":S.mode==="race"?"Everyone gets their own questions on their phone. Go fast!":S.mode==="solo"?"3 lives. Lifelines: 50:50, skip and +10 seconds. Every 5 in a row wins a life back.":S.mode==="local"?"Each turn, pick one of two categories. Everyone gets one 50:50 and one +10 seconds.":""}</p></div>`);draw();if(S.net)hostPush({ph:"count"});const iv=setInterval(()=>{n--;if(n<0){clearInterval(iv);cb();return}SND.play(n?"count":"go");draw()},800)}
 const curPlayer=()=>S.mode==="local"?S.players[S.i%S.players.length]:null;
 
 function turnIntro(){
  const cp=curPlayer();const round=Math.floor(S.i/S.players.length)+1;const rounds=Math.ceil(S.qs.length/S.players.length);
  const opts=shuffle([...S.cats]).slice(0,2);
- S.phase="intro";
+ S.phase="intro";SND.music("board");
  show(`<div class="center" style="padding-top:3vh"><p class="pill" style="display:inline-block">Round ${round} of ${rounds}${round===rounds?" · final round":""}</p>
   <div class="av" style="width:96px;height:96px;font-size:42px;margin:14px auto;background:${colorFor(cp.name)}">${initials(cp.name)}</div>
   <h2>${esc(cp.name)}, pick your category</h2>
   <p class="muted">${S.diff==="hard"?"Hard question, double points":"Easy question"} · only you answer this one</p>
   <div class="row" style="justify-content:center;gap:16px;margin:18px 0 26px">${opts.map((k,i)=>`<button class="cat pickc" data-k="${k}" style="--c:${CM[k][2]};width:min(260px,42vw);min-height:130px;text-align:center;align-items:center;justify-content:center"><span class="nm" style="font-size:clamp(18px,2.4vw,24px)">${esc(CM[k][1])}</span><span class="ct">press ${i+1}</span></button>`).join("")}</div>
   ${scoreBar(cp)}</div>`);
- const go=k=>{window.removeEventListener("keydown",kd);if(S.phase!=="intro")return;beep(620,.08,"triangle");S.qs[S.i]=drawFor(k);askQ(true)};
+ const go=k=>{window.removeEventListener("keydown",kd);if(S.phase!=="intro")return;SND.play("pick");S.qs[S.i]=drawFor(k);askQ(true)};
  const kd=e=>{const n=+e.key;if(n>=1&&n<=opts.length){e.preventDefault();go(opts[n-1])}};
  document.querySelectorAll(".pickc").forEach(b=>b.onclick=()=>go(b.dataset.k));window.addEventListener("keydown",kd);
 }
 function askQ(skipIntro){
  if(S.mode==="local"&&!skipIntro)return turnIntro();
- const Q=S.qs[S.i];S.phase="q";S.players.forEach(p=>{p.ans=null;p.gain=0;p.ok=null});
+ const Q=S.qs[S.i];S.phase="q";SND.music("think");SND.play("whoosh",.6);S.players.forEach(p=>{p.ans=null;p.gain=0;p.ok=null});
  const cp=curPlayer();const me=cp||S.players[0];const cat=CM[Q.k];
  S.dur=S.t*1000;
  const ll=(S.mode==="solo"||S.mode==="local")?me.ll:null;
@@ -654,8 +671,8 @@ function askQ(skipIntro){
  if(ll){
   const used=()=>{document.querySelectorAll("#ll .chip").forEach(x=>x.disabled=true)};
   if($("#l50"))$("#l50").onclick=()=>{if(!ll.fifty||S.phase!=="q")return;ll.fifty--;fiftyFifty(Q);used()};
-  if($("#lt"))$("#lt").onclick=()=>{if(!ll.time||S.phase!=="q")return;ll.time--;S.dur+=10000;beep(700,.1,"triangle");used()};
-  if($("#ls"))$("#ls").onclick=()=>{if(!ll.skip||S.phase!=="q")return;ll.skip--;S.phase="skip";cancelAnimationFrame(S.raf);beep(500,.1,"triangle");nextQ()};
+  if($("#lt"))$("#lt").onclick=()=>{if(!ll.time||S.phase!=="q")return;ll.time--;S.dur+=10000;SND.hush();SND.play("extra");used()};
+  if($("#ls"))$("#ls").onclick=()=>{if(!ll.skip||S.phase!=="q")return;ll.skip--;S.phase="skip";cancelAnimationFrame(S.raf);SND.hush();SND.play("extra",.7);nextQ()};
  }
  let lastSec=S.t;
  const step=()=>{const el=performance.now()-S.qStart,left=Math.max(0,S.dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/S.dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f");const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;$("#tnum").textContent=sec;hot(sec)}if(left<=0){reveal();return}S.raf=requestAnimationFrame(step)};
@@ -664,11 +681,11 @@ function askQ(skipIntro){
 }
 function couchKey(e){
  if(S.phase!=="q"||S.mode!=="couch")return;const k=e.key.toLowerCase();
- KEYS.forEach((row,pi)=>{const c=row.indexOf(k);const p=S.players[pi];if(c<0||!p||p.ans)return;e.preventDefault();p.ans={c,ms:performance.now()-S.qStart};beep(500+pi*120,.06,"triangle");const el=$("#kl"+pi);if(el){el.style.outline="4px solid var(--sun)";el.insertAdjacentHTML("beforeend"," <b>locked</b>")}});
+ KEYS.forEach((row,pi)=>{const c=row.indexOf(k);const p=S.players[pi];if(c<0||!p||p.ans)return;e.preventDefault();p.ans={c,ms:performance.now()-S.qStart};SND.play("lock",{rate:1+pi*.12});const el=$("#kl"+pi);if(el){el.style.outline="4px solid var(--sun)";el.insertAdjacentHTML("beforeend"," <b>locked</b>")}});
  if(S.players.every(p=>p.ans))setTimeout(reveal,300);
 }
 function reveal(){
- if(S.phase!=="q")return;S.phase="rev";cancelAnimationFrame(S.raf);
+ if(S.phase!=="q")return;S.phase="rev";cancelAnimationFrame(S.raf);SND.hush();SND.duck(false);
  const Q=S.qs[S.i];const cp=curPlayer();
  const scorers=S.mode==="local"?[cp]:S.players;window.removeEventListener("keydown",couchKey);
  scorers.forEach(p=>{const ok=p.ans&&p.ans.c===Q.cor;p.ok=!!ok;if(ok){p.streak++;p.best=Math.max(p.best||0,p.streak);p.correct++;p.gain=Math.round((points(p.ans.ms,S.dur)+Math.min(500,(p.streak-1)*100))*MULT[Q.d||1]);p.score+=p.gain}else{p.streak=0;p.gain=0}});
@@ -677,16 +694,18 @@ function reveal(){
  const res=$("#res");let extra="";
  if(S.mode==="couch"){
   res.innerHTML=S.players.map(p=>`<span class="toast ${p.ok?"ok":"no"}" style="font-size:17px">${esc(p.name)} ${p.ok?"+"+p.gain:p.ans?"wrong":"too slow"}</span>`).join("");
-  S.players.some(p=>p.ok)?sfx.ok():sfx.no();
+  S.players.some(p=>p.ok)?sfx.ok():S.players.some(p=>p.ans)?sfx.no():sfx.late();
  }else if(S.mode==="party"){
   const nOk=S.players.filter(p=>p.ok).length;
-  res.innerHTML=`<span class="toast ${nOk?"ok":"no"}">${nOk} of ${S.players.length} got it</span>`;nOk?sfx.ok():sfx.no();
+  res.innerHTML=`<span class="toast ${nOk?"ok":"no"}">${nOk} of ${S.players.length} got it</span>`;nOk?sfx.ok():S.players.some(p=>p.ans)?sfx.no():sfx.late();
   hostPush({ph:"rev",cor:Q.cor});
  }else{
   const p=cp||S.players[0];
   if(S.mode==="solo"){if(!p.ok){S.lives--;extra=S.lives>0?`<span class="pill" style="background:#e03131">Lost a life</span>`:`<span class="pill" style="background:#e03131">Out of lives</span>`}else if(p.streak%5===0&&S.lives<3){S.lives++;extra=`<span class="pill" style="background:#1f9d55">5 in a row: life back</span>`}}
   res.innerHTML=(p.ok?`<span class="toast ok">Correct</span><span class="gain">+${p.gain}</span>${p.streak>1?`<span class="pill" style="background:#ff8a00">${p.streak} in a row</span>`:""}`:`<span class="toast no">${p.ans?"Wrong":"Time's up"}</span><span>Answer: <b>${esc(Q.ch[Q.cor])}</b></span>`)+extra+(S.mode==="solo"?hearts():"");
-  p.ok?sfx.ok():sfx.no();
+  p.ok?sfx.ok():p.ans?sfx.no():sfx.late();
+  if(p.ok&&S.mode==="solo"&&p.streak%5===0)SND.play(extra?"life":"streak",{when:.55});else if(p.ok&&p.streak>=3)SND.play("streak",{when:.5,v:.7});
+  if(S.mode==="solo"&&!p.ok&&S.lives>0)SND.play("lost",{when:p.ans?.75:1.1,v:.7});
  }
  const over=S.mode==="solo"&&S.lives<=0;const last=S.i+1>=S.qs.length||over;
  const endRound=S.mode==="local"&&(S.i+1)%S.players.length===0;
@@ -699,7 +718,7 @@ function rankList(){return S.players.slice().sort((a,b)=>b.score-a.score)}
 function board(){
  clearTimeout(S.autoNext);
  if(S.i+1>=S.qs.length)return finish();
- S.phase="board";
+ S.phase="board";SND.music("board");SND.play("scores");
  const L=rankList();
  const round=S.mode==="local"?Math.floor(S.i/S.players.length)+1:0;
  show(`<h2>${round?`Scores after round ${round}`:"Leaderboard"}</h2><div class="board">${L.map((p,i)=>`<div class="br" style="animation-delay:${i*.05}s"><span class="rk">${i+1}</span><span class="av" style="background:${colorFor(p.name)}">${initials(p.name)}</span><span class="nm">${esc(p.name)}${p.streak>1?` <span class="pill" style="background:#ffe8a3;color:#5b4200;font-size:12px">${p.streak} streak</span>`:""}</span><span><span class="sc">${p.score}</span>${p.gain?`<span class="gn">+${p.gain}</span>`:""}</span></div>`).join("")}</div>
@@ -709,7 +728,7 @@ function board(){
 }
 function nextQ(){clearTimeout(S.autoNext);S.i++;if(S.i>=S.qs.length)return finish();askQ()}
 function finish(){
- clearTimeout(S.autoNext);S.phase="end";
+ clearTimeout(S.autoNext);clearInterval(S.timer);SND.hush();S.phase="end";
  const L=rankList();
  if(S.mode==="solo"){
   const p=L[0];const key="best_"+S.diff;const prev=store.get(key,0);const nb=p.score>prev;if(nb)store.set(key,p.score);
@@ -718,7 +737,7 @@ function finish(){
    ${nb?`<div class="toast ok" style="font-size:22px">New best for ${S.diff==="hard"?"Hard":"Easy"} mode!</div>`:`<p style="font-size:18px">Your best in ${S.diff==="hard"?"Hard":"Easy"} mode: <b>${prev}</b></p>`}
    <div class="row" style="justify-content:center;margin:18px 0"><span class="pill">${p.correct} right</span><span class="pill">Longest streak ${p.best||0}</span><span class="pill">${S.i+1} questions</span></div>
    <div class="row" style="justify-content:center"><button class="btn big" id="again">Play again</button><button class="btn alt" id="chg">Change categories</button></div></div>`);
-  if(nb)confetti();sfx.win();
+  if(nb){confetti();sfx.win()}else{SND.music(null);SND.play("over");setTimeout(()=>{if(S.phase==="end")SND.music("menu")},2300)}
  }else{
  const top=[L[1],L[0],L[2]];const h=[150,210,110];const col=["#c0c6e8","#ffd23f","#e8955a"];
  show(`<div class="center"><h2>${L.length>1?esc(L[0].name)+" wins!":"Final score"}</h2>
@@ -736,7 +755,7 @@ function setupFromLobby(){setup();}
 /* ---------- jeopardy ---------- */
 const JV=[200,400,600,800,1000],JD=[1,1,2,3,3];
 function startJeopardy(){
- musStart();
+ SND.music("board");SND.play("fill",{when:.15});
  S.used=new Set();
  const cats=shuffle([...S.cats]).slice(0,5);
  const cells=cats.map(k=>JV.map((v,r)=>{const q=drawFor(k,JD[r]===1?"easy":JD[r]===2?"medium":"hard");return{v,q,done:false,dd:false,jp:false}}));
@@ -745,10 +764,10 @@ function startJeopardy(){
  shuffle(all.filter(([c,r])=>r<=1&&!c.dd)).slice(0,2).forEach(([c])=>c.jp=true);
  S.jb={cats,cells,turn:0,ctl:(S.players[Math.floor(rnd()*S.players.length)]||{}).id};
  S.players.forEach(p=>Object.assign(p,{score:0,streak:0,best:0,gain:0,ok:null,correct:0,hints:2,bet:null,ans:null}));
- S.qs=[];sfx.go();S.net?njBoard():jBoard();
+ S.qs=[];S.net?njBoard():jBoard();
 }
 function jBoard(){
- S.phase="jboard";const J=S.jb;const cp=S.players[J.turn%S.players.length];
+ S.phase="jboard";SND.music("board");const J=S.jb;const cp=S.players[J.turn%S.players.length];
  if(MOBILE&&S.players.length>1&&J.passed!==J.turn&&J.cells.flat().some(c=>!c.done)){J.passed=J.turn;S.phase="pass";show(`<div class="center passer"><div class="av" style="width:84px;height:84px;font-size:38px;margin:0 auto 12px;background:${colorFor(cp.name)}">${initials(cp.name)}</div><h2>Pass the phone to ${esc(cp.name)}</h2><p class="muted">${esc(cp.name)} picks the next clue.</p><button class="btn big" id="ok">I'm ${esc(cp.name)}, let's go</button></div>`);$("#ok").onclick=()=>jBoard();return}
  const left=J.cells.flat().filter(c=>!c.done).length;
  if(!left)return finalIntro();
@@ -758,9 +777,9 @@ function jBoard(){
   ${JV.map((v,r)=>J.cats.map((k,c)=>{const cell=J.cells[c][r];return `<button class="jc" data-c="${c}" data-r="${r}" ${cell.done?"disabled":""}>${cell.done?"":v}</button>`}).join("")).join("")}
  </div>
  ${scoreBar(cp)}`);
- document.querySelectorAll(".jc").forEach(b=>b.onclick=()=>{const cell=J.cells[+b.dataset.c][+b.dataset.r];if(cell.done)return;beep(520,.08,"triangle");
-  if(cell.dd){[523,659,784,988].forEach((f,i)=>beep(f,.18,"square",.06,i*.1));return ddWager(cell,cp)}
-  if(cell.jp){[392,523,659,784,1046].forEach((f,i)=>beep(f,.15,"triangle",.08,i*.08));return splash("Mystery Jackpot!","Get it right and spin for a bonus of up to 3,000 points.",2000,()=>jAsk(cell),"#ff8a00")}
+ document.querySelectorAll(".jc").forEach(b=>b.onclick=()=>{const cell=J.cells[+b.dataset.c][+b.dataset.r];if(cell.done)return;SND.play("pick");
+  if(cell.dd){SND.music("hype");SND.play("double");return ddWager(cell,cp)}
+  if(cell.jp){SND.play("jackpot");return splash("Mystery Jackpot!","Get it right and spin for a bonus of up to 3,000 points.",2000,()=>jAsk(cell),"#ff8a00")}
   jAsk(cell)});
 }
 function ddWager(cell,cp){
@@ -773,7 +792,7 @@ function ddWager(cell,cp){
 }
 function jAsk(cell,wager){
  const Q=cell.q,J=S.jb,cp=S.players[J.turn%S.players.length],cat=CM[Q.k],val=wager||cell.v;
- S.phase="jq";let dur=S.t*1000;
+ S.phase="jq";SND.music(wager?"hype":"think");let dur=S.t*1000;
  show(`<div class="qtop"><span class="pill" style="background:${cat[2]}">${esc(cat[1])}</span><span class="pill" style="background:var(--sun);color:#1b1b1b">${wager?"Bet "+val:val}</span>${cell.jp?`<span class="pill" style="background:#ff8a00">Mystery Jackpot</span>`:""}${S.players.length>1?`<span class="pill" style="background:${colorFor(cp.name)}">${esc(cp.name)}</span>`:""}<span class="sp"></span>
   <div class="timer"><svg width="78" height="78"><circle cx="39" cy="39" r="33" stroke="rgba(255,255,255,.2)" stroke-width="8" fill="none"/><circle id="ring" cx="39" cy="39" r="33" stroke="#ffd23f" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="0"/></svg><b id="tnum">${S.t}</b></div></div>
   <div class="qcard">${esc(Q.q)}</div>
@@ -782,13 +801,13 @@ function jAsk(cell,wager){
   <div class="res" id="res"></div>`);
  const start=performance.now();let lastSec=S.t;
  $("#hint").onclick=()=>{if(!cp.hints||S.phase!=="jq")return;cp.hints--;fiftyFifty(Q);$("#hint").disabled=true;$("#hint").textContent=`Hint used (${cp.hints} left)`};
- const done=pick=>{if(S.phase!=="jq")return;S.phase="jrev";cancelAnimationFrame(S.raf);cell.done=true;$("#hint").disabled=true;
+ const done=pick=>{if(S.phase!=="jq")return;S.phase="jrev";cancelAnimationFrame(S.raf);SND.hush();SND.duck(false);cell.done=true;$("#hint").disabled=true;
   const ok=pick===Q.cor;const delta=ok?val:-val;cp.score+=delta;
   let bonus=0,fire=false;if(ok){cp.correct++;cp.streak++;if(cp.streak%3===0){bonus=300;fire=true;cp.score+=300}}else cp.streak=0;
   document.querySelectorAll(".an").forEach((b,i)=>{b.disabled=true;b.classList.add(i===Q.cor?"right":"dim");if(i===pick&&!ok)b.classList.add("pick")});
   $("#res").innerHTML=(ok?`<span class="toast ok">Correct</span><span class="gain">+${val}</span>`:`<span class="toast no">${pick==null?"Time's up":"Wrong"}</span>${delta?`<span class="gain" style="color:#ffb3b3">${delta}</span>`:""}<span>Answer: <b>${esc(Q.ch[Q.cor])}</b></span>`)+(fire?`<span class="pill" style="background:#e8590c">3 in a row: +300 bonus</span>`:"")+`<span id="jpz"></span><button class="btn" id="next">Back to board</button>`;
-  ok?sfx.ok():sfx.no();
-  if(ok&&cell.jp){const prizes=[500,1000,1500,2000,3000],win=prizes[Math.floor(rnd()*prizes.length)];const z=$("#jpz");$("#next").disabled=true;let n=0;const spin=setInterval(()=>{z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot ${prizes[n++%prizes.length]}</span>`;beep(400+n*30,.04,"square",.05);if(n>16){clearInterval(spin);cp.score+=win;z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot +${win}!</span>`;sfx.win();$("#next").disabled=false}},90)}
+  ok?sfx.ok():pick==null?sfx.late():sfx.no();if(fire)SND.play("streak",{when:.55});
+  if(ok&&cell.jp){const prizes=[500,1000,1500,2000,3000],win=prizes[Math.floor(rnd()*prizes.length)];const z=$("#jpz");$("#next").disabled=true;let n=0;const spin=setInterval(()=>{z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot ${prizes[n++%prizes.length]}</span>`;SND.play("spin",{rate:.8+n*.035});if(n>16){clearInterval(spin);cp.score+=win;z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot +${win}!</span>`;SND.play("jackwin");$("#next").disabled=false}},90)}
   $("#next").onclick=()=>{J.turn++;jBoard()};
  };
  document.querySelectorAll(".an").forEach(b=>b.onclick=()=>{if(b.disabled)return;b.classList.add("pick");done(+b.dataset.i)});
@@ -797,7 +816,7 @@ function jAsk(cell,wager){
 }
 /* final round: everyone bets, everyone answers the same hard clue in secret, one at a time */
 function finalIntro(){
- const k=shuffle(S.jb.cats)[0];const Q=drawFor(k,"hard");S.fin={k,Q,i:0,bets:[],picks:[]};
+ SND.music("hype");SND.play("final");const k=shuffle(S.jb.cats)[0];const Q=drawFor(k,"hard");S.fin={k,Q,i:0,bets:[],picks:[]};
  splash("Final Brawl",`One last hard clue in ${esc(CM[k][1])}. Everyone bets in secret, then answers in secret, one at a time.`,3000,finalBet,"#fff");
 }
 function finalBet(){
@@ -807,7 +826,7 @@ function finalBet(){
   <div class="av" style="width:90px;height:90px;font-size:40px;margin:14px auto;background:${colorFor(p.name)}">${initials(p.name)}</div>
   <h2>${S.players.length>1?esc(p.name)+", place your bet":"Place your bet"}</h2><p class="muted">${S.players.length>1?"Others, look away. ":""}You have ${p.score} points.</p>
   <div class="row" style="justify-content:center;gap:12px;margin-top:16px">${opts.map(v=>`<button class="btn ${v===max?"":"alt"}" data-v="${v}">${v===max?"All in: "+v:v}</button>`).join("")}</div></div>`);
- document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{F.bets[F.i]=+b.dataset.v;beep(600,.08,"triangle");F.i++;if(F.i<S.players.length)finalBet();else{F.i=0;finalAnswer()}});
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{F.bets[F.i]=+b.dataset.v;SND.play("bet");F.i++;if(F.i<S.players.length)finalBet();else{F.i=0;finalAnswer()}});
 }
 function finalAnswer(){
  const F=S.fin,p=S.players[F.i],Q=F.Q,dur=Math.max(30,S.t)*1000;
@@ -816,7 +835,7 @@ function finalAnswer(){
   show(`<div class="qtop"><span class="pill" style="background:${CM[F.k][2]}">${esc(CM[F.k][1])}</span><span class="pill" style="background:var(--sun);color:#1b1b1b">${esc(p.name)} · bet ${F.bets[F.i]}</span><span class="sp"></span><div class="timer"><svg width="78" height="78"><circle cx="39" cy="39" r="33" stroke="rgba(255,255,255,.2)" stroke-width="8" fill="none"/><circle id="ring" cx="39" cy="39" r="33" stroke="#ffd23f" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="0"/></svg><b id="tnum"></b></div></div>
    <div class="qcard">${esc(Q.q)}</div><div class="ans">${Q.ch.map((c,i)=>`<button class="an" data-i="${i}">${SHAPES[i]}<span>${esc(c)}</span></button>`).join("")}</div>`);
   const start=performance.now();
-  const lock=pick=>{if(S.phase!=="fq")return;S.phase="flock";cancelAnimationFrame(S.raf);F.picks[F.i]=pick;beep(700,.08,"triangle");F.i++;
+  const lock=pick=>{if(S.phase!=="fq")return;S.phase="flock";cancelAnimationFrame(S.raf);F.picks[F.i]=pick;SND.hush();SND.duck(false);SND.play(pick==null?"timeup":"lock");F.i++;
    if(F.i<S.players.length)splash("Locked in",`Pass to ${esc(S.players[F.i].name)}.`,1400,finalAnswer,"#fff");else finalReveal()};
   document.querySelectorAll(".an").forEach(b=>b.onclick=()=>lock(+b.dataset.i));
   const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*(el/dur));const sc=Math.ceil(left/1000);if($("#tnum").textContent!=sc){$("#tnum").textContent=sc;hot(sc)}if(left<=0){lock(null);return}S.raf=requestAnimationFrame(step)};
@@ -845,7 +864,7 @@ const timerSvg=t=>`<div class="timer"><svg width="78" height="78"><circle cx="39
 function runTimer(dur,onEnd){const start=Date.now();let lastSec=-1;clearInterval(S.timer);const step=()=>{const el=Date.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(ring){ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f")}const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;const t=$("#tnum");if(t)t.textContent=sec;hot(sec)}if(left<=0){clearInterval(S.timer);onEnd()}};S.timer=setInterval(step,100);step()}
 async function hostLobby(){
  if(!(R&&S.code)){leaveRoom();S.code=newCode();S.players=[];}
- S.phase="lobby";drawLobby();musStart();
+ S.phase="lobby";drawLobby();SND.music("menu");
  if(R){hostPush({ph:"lobby"});return refreshPlayers()}
  const room=await withTimeout(getRoom(),15000);
  if(S.phase!=="lobby")return;
@@ -895,7 +914,7 @@ function refreshPlayers(){
  const peers=partyPeers();
  const seen=new Set();
  if(S.phase==="lobby")S.players=S.players.filter(p=>peers.some(x=>x.presence.id===p.id));
- peers.forEach(x=>{const id=x.presence.id;if(seen.has(id))return;seen.add(id);const nm=String(x.presence.name||"Player").slice(0,16);const ex=S.players.find(p=>p.id===id);if(ex)ex.name=nm;else if(S.players.length<24){const np=mkPlayer(id,nm);if(S.mode==="jeop")np.hints=2;S.players.push(np);beep(880,.08,"triangle")}});
+ peers.forEach(x=>{const id=x.presence.id;if(seen.has(id))return;seen.add(id);const nm=String(x.presence.name||"Player").slice(0,16);const ex=S.players.find(p=>p.id===id);if(ex)ex.name=nm;else if(S.players.length<24){const np=mkPlayer(id,nm);if(S.mode==="jeop")np.hints=2;S.players.push(np);SND.play("join")}});
  if(S.phase==="lobby"){
   const lp=$("#lp");if(lp){lp.innerHTML=S.players.map(p=>`<span class="pl"><span class="av" style="background:${colorFor(p.name)}">${initials(p.name)}</span>${esc(p.name)}</span>`).join("")||'<span class="note">No one yet.</span>';$("#pc").textContent=S.players.length;$("#start").disabled=!S.players.length}
   hostPush({});
@@ -906,7 +925,7 @@ function allIn(only){const conn=connIds();const need=S.players.filter(p=>(!only|
 function collectAnswers(){
  if(S.phase!=="q")return;
  const peers=partyPeers();let changed=false;
- peers.forEach(x=>{const a=x.presence.a;const p=S.players.find(p=>p.id===x.presence.id);if(!p||p.ans||!a||a.k!==S.qk||typeof a.c!=="number"||a.c<0||a.c>3)return;p.ans={c:a.c,ms:performance.now()-S.qStart};changed=true;beep(700,.05,"triangle",.06)});
+ peers.forEach(x=>{const a=x.presence.a;const p=S.players.find(p=>p.id===x.presence.id);if(!p||p.ans||!a||a.k!==S.qk||typeof a.c!=="number"||a.c<0||a.c>3)return;p.ans={c:a.c,ms:performance.now()-S.qStart};changed=true;SND.play("lock",.8)});
  if(changed){const n=S.players.filter(p=>p.ans).length;const el=$("#answered");if(el)el.textContent=`${n} of ${S.players.length} answered`;hostPush({});if(allIn())setTimeout(reveal,400)}
 }
 /* route phone input to whatever the host is waiting for */
@@ -923,12 +942,12 @@ function netInput(){
   peers.forEach(x=>{const pr=x.presence;const p=S.players.find(p=>p.id===pr.id);if(!p)return;
    if(S.phase==="njq"&&pr.hu&&pr.hu.k===S.qk&&!p.hused&&p.hints>0){p.hints--;p.hused=true;ch=true}
    const a=pr.a;if(p.ans||!a||a.k!==S.qk||typeof a.c!=="number"||a.c<0||a.c>3)return;if(only&&p.id!==only)return;
-   p.ans={c:a.c,ms:performance.now()-S.qStart};ch=true;beep(700,.05,"triangle",.06)});
+   p.ans={c:a.c,ms:performance.now()-S.qStart};ch=true;SND.play("lock",.8)});
   if(ch){const el=$("#answered");if(el)el.textContent=`${S.players.filter(p=>p.ans).length} of ${only?1:S.players.length} answered`;hostPush({});
    if(allIn(only)){const ph=S.phase;setTimeout(()=>{if(S.phase!==ph)return;ph==="njq"?njReveal():nFinalReveal()},400)}}
   return}
  if(S.phase==="nfbet"){
-  let ch=false;peers.forEach(x=>{const pr=x.presence;const p=S.players.find(p=>p.id===pr.id);const b=pr.b;if(!p||p.bet!=null||!b||b.k!==S.k||typeof b.v!=="number")return;p.bet=Math.max(0,Math.min(Math.round(b.v),Math.max(p.score,500)));ch=true;beep(600,.06,"triangle")});
+  let ch=false;peers.forEach(x=>{const pr=x.presence;const p=S.players.find(p=>p.id===pr.id);const b=pr.b;if(!p||p.bet!=null||!b||b.k!==S.k||typeof b.v!=="number")return;p.bet=Math.max(0,Math.min(Math.round(b.v),Math.max(p.score,500)));ch=true;SND.play("bet")});
   if(ch){drawBets();hostPush({});const conn=connIds();if(S.players.filter(p=>conn.has(p.id)).every(p=>p.bet!=null))setTimeout(nFinalQ,700)}
  }
 }
@@ -955,7 +974,7 @@ function njBoard(){
  if(!left)return nFinalIntro();
  const conn=connIds();
  let cp=S.players.find(p=>p.id===J.ctl);if(!cp||!conn.has(cp.id)){cp=S.players.find(p=>conn.has(p.id))||cp||S.players[0];J.ctl=cp.id}
- S.phase="njboard";
+ S.phase="njboard";SND.music("board");
  show(`<div class="qtop"><h2 style="font-size:clamp(20px,3vw,32px)">${esc(cp.name)} is picking on their phone</h2><span class="sp"></span><span class="pill">${left} clues left</span><span class="pill" style="background:#0e1aa0">2 Daily Doubles and 2 Mystery Jackpots are hidden</span></div>
  <div class="jb" style="grid-template-columns:repeat(${J.cats.length},minmax(0,1fr))">
   ${J.cats.map(k=>`<div class="jh" style="background:${CM[k][2]}">${esc(CM[k][1])}</div>`).join("")}
@@ -968,9 +987,9 @@ function njBoard(){
 }
 function njPick(c,r){
  if(S.phase!=="njboard")return;const J=S.jb;const cell=J.cells[c]&&J.cells[c][r];if(!cell||cell.done)return;
- S.phase="njpick";beep(520,.08,"triangle");const cp=S.players.find(p=>p.id===J.ctl)||S.players[0];
- if(cell.dd){[523,659,784,988].forEach((f,i)=>beep(f,.18,"square",.06,i*.1));return njDD(cell,cp)}
- if(cell.jp){[392,523,659,784,1046].forEach((f,i)=>beep(f,.15,"triangle",.08,i*.08));hostPush({ph:"jsplash",x:{t:"Mystery Jackpot!",s:"Everyone answers. The fastest right answer spins for up to 3,000 bonus points."}});return splash("Mystery Jackpot!","Everyone answers. The fastest right answer spins for a bonus of up to 3,000 points.",2400,()=>njAsk(cell),"#ff8a00")}
+ S.phase="njpick";SND.play("pick");const cp=S.players.find(p=>p.id===J.ctl)||S.players[0];
+ if(cell.dd){SND.music("hype");SND.play("double");return njDD(cell,cp)}
+ if(cell.jp){SND.play("jackpot");hostPush({ph:"jsplash",x:{t:"Mystery Jackpot!",s:"Everyone answers. The fastest right answer spins for up to 3,000 bonus points."}});return splash("Mystery Jackpot!","Everyone answers. The fastest right answer spins for a bonus of up to 3,000 points.",2400,()=>njAsk(cell),"#ff8a00")}
  njAsk(cell);
 }
 function njDD(cell,cp){
@@ -987,7 +1006,7 @@ function njDD(cell,cp){
 function njAsk(cell,wager){
  if(S.phase!=="njdd"&&S.phase!=="njpick")return;
  const Q=cell.q,J=S.jb,cat=CM[Q.k],val=wager||cell.v;const ddp=wager?(S.players.find(p=>p.id===J.ctl)||S.players[0]):null;
- S.phase="njq";S.cur={cell,wager,val,dd:ddp?ddp.id:null};
+ S.phase="njq";SND.music(ddp?"hype":"think");S.cur={cell,wager,val,dd:ddp?ddp.id:null};
  S.players.forEach(p=>{p.ans=null;p.gain=0;p.ok=null;p.hused=false;p.fire=0});
  const dur=S.t*1000;const tot=ddp?1:S.players.length;
  show(`<div class="qtop"><span class="pill" style="background:${cat[2]}">${esc(cat[1])}</span><span class="pill" style="background:var(--sun);color:#1b1b1b">${wager?"Bet "+val:val}</span>${cell.jp?`<span class="pill" style="background:#ff8a00">Mystery Jackpot</span>`:""}${ddp?`<span class="pill" style="background:${colorFor(ddp.name)}">Daily Double: ${esc(ddp.name)}</span>`:""}<span class="sp"></span><span class="pill" id="answered">0 of ${tot} answered</span>${timerSvg(S.t)}</div>
@@ -1001,7 +1020,7 @@ function njAsk(cell,wager){
  netInput();
 }
 function njReveal(){
- if(S.phase!=="njq")return;S.phase="njrev";clearInterval(S.timer);
+ if(S.phase!=="njq")return;S.phase="njrev";clearInterval(S.timer);SND.hush();SND.duck(false);
  const {cell,val,dd}=S.cur,Q=cell.q,J=S.jb;cell.done=true;
  const who=dd?S.players.filter(p=>p.id===dd):S.players;
  who.forEach(p=>{const ok=!!p.ans&&p.ans.c===Q.cor;p.ok=ok;let d=ok?val:-(dd?val:Math.round(val/2));
@@ -1012,15 +1031,15 @@ function njReveal(){
  document.querySelectorAll(".an").forEach((b,i)=>b.classList.add(i===Q.cor?"right":"dim"));
  const tag=p=>`<span class="toast ${p.ok?"ok":"no"}" style="font-size:16px">${esc(p.name)} ${p.ok?"+"+(p.gain-(p===fast?jp:0)):p.gain?p.gain:p.ans?"wrong":"no answer"}${p.fire?" · streak +300":""}</span>`;
  $("#res").innerHTML=`<span>Answer: <b>${esc(Q.ch[Q.cor])}</b></span>${who.map(tag).join("")}<span id="jpz"></span>${fast&&!dd&&S.players.length>1?`<span class="pill" style="background:${colorFor(fast.name)}">${esc(fast.name)} was fastest and picks next</span>`:""}<button class="btn" id="next">Back to board</button>`;
- right.length?sfx.ok():sfx.no();
+ right.length?sfx.ok():who.some(p=>p.ans)?sfx.no():sfx.late();if(who.some(p=>p.fire))SND.play("streak",{when:.55});
  hostPush({ph:"jrev",cor:Q.cor,x:{dd:dd||null,ddn:dd?who[0].name:"",fast:fast?fast.id:null,fn:fast?fast.name:"",jp,val}});
  const go=()=>{clearTimeout(S.autoNext);if(S.phase!=="njrev")return;J.turn++;njBoard()};
  $("#next").onclick=go;
- if(jp){const prizes=[500,1000,1500,2000,3000];const z=$("#jpz");$("#next").disabled=true;let n=0;const spin=setInterval(()=>{if(!z.isConnected){clearInterval(spin);return}z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot ${prizes[n++%prizes.length]}</span>`;beep(400+n*30,.04,"square",.05);if(n>16){clearInterval(spin);z.innerHTML=`<span class="gain" style="color:#ff8a00">${esc(fast.name)}: jackpot +${jp}!</span>`;sfx.win();$("#next").disabled=false}},90)}
+ if(jp){const prizes=[500,1000,1500,2000,3000];const z=$("#jpz");$("#next").disabled=true;let n=0;const spin=setInterval(()=>{if(!z.isConnected){clearInterval(spin);return}z.innerHTML=`<span class="gain" style="color:#ff8a00">Jackpot ${prizes[n++%prizes.length]}</span>`;SND.play("spin",{rate:.8+n*.035});if(n>16){clearInterval(spin);z.innerHTML=`<span class="gain" style="color:#ff8a00">${esc(fast.name)}: jackpot +${jp}!</span>`;SND.play("jackwin");$("#next").disabled=false}},90)}
  S.autoNext=setTimeout(go,jp?10000:7000);
 }
 function nFinalIntro(){
- const k=shuffle(S.jb.cats)[0];const Q=drawFor(k,"hard");S.fin={k,Q};S.phase="nfintro";
+ SND.music("hype");SND.play("final");const k=shuffle(S.jb.cats)[0];const Q=drawFor(k,"hard");S.fin={k,Q};S.phase="nfintro";
  hostPush({ph:"fintro",x:{cat:CM[k][1]}});
  splash("Final Brawl",`One last hard clue in ${esc(CM[k][1])}. Everyone bets on their phone, then everyone answers at once.`,3500,nFinalBet,"#fff");
 }
@@ -1042,7 +1061,7 @@ function nFinalQ(){
  runTimer(dur,nFinalReveal);netInput();
 }
 function nFinalReveal(){
- if(S.phase!=="nfq")return;S.phase="nfrev";clearInterval(S.timer);
+ if(S.phase!=="nfq")return;S.phase="nfrev";clearInterval(S.timer);SND.hush();SND.duck(false);
  const F=S.fin,Q=F.Q;
  S.players.forEach(p=>{const ok=!!p.ans&&p.ans.c===Q.cor;p.ok=ok;p.gain=ok?p.bet:-p.bet;p.score+=p.gain;if(ok)p.correct++});
  show(`<h2>Final Brawl</h2><div class="qcard" style="font-size:clamp(18px,2.4vw,26px)">${esc(Q.q)}<br><br>Answer: ${esc(Q.ch[Q.cor])}</div>
@@ -1056,20 +1075,20 @@ function nFinalReveal(){
 /* ---------- phone race: everyone gets their own questions ---------- */
 function raceList(n){let pool=poolFor([...S.cats],S.diff);if(pool.length<n)pool=poolFor([...S.cats],"all");const pick=shuffle(freshOf(pool,n)).slice(0,n);markSeen(pick);return pick.map(([k,o])=>parseQ(k,o))}
 function startRace(){
- musStart();
+ SND.music("hype");SND.play("start");
  S.i=0;S.used=new Set();S.net=true;const n=S.n;
  let pool=poolFor([...S.cats],S.diff);const need=n*S.players.length;if(pool.length<need)pool=poolFor([...S.cats],"all");
  const pick=shuffle(freshOf(pool,need));markSeen(pick.slice(0,need));
  S.players.forEach((p,j)=>{Object.assign(p,{score:0,streak:0,best:0,gain:0,ok:null,correct:0,hints:null,bet:null,ans:null,ri:0,rr:null,done:false,rt:0});const mine=[];for(let i=0;i<n;i++)mine.push(pick[(j*n+i)%pick.length]);p.rq=mine.map(([k,o])=>parseQ(k,o))});
  S.qs=new Array(n).fill(null);
- sfx.go();countdown(()=>{S.phase="race";S.raceT=Date.now();S.players.forEach(p=>p.rt=Date.now());drawRace();hostPush({ph:"race",dur:S.t*1000,x:racePayload()})});
+ countdown(()=>{S.phase="race";S.raceT=Date.now();S.players.forEach(p=>p.rt=Date.now());drawRace();hostPush({ph:"race",dur:S.t*1000,x:racePayload()})});
 }
 function racePayload(){const rq={},rr={};S.players.forEach(p=>{if(!p.rq)return;if(!p.done){const Q=p.rq[p.ri];rq[p.id]=[p.ri,Q.q,CM[Q.k][1],Q.ch]}else rq[p.id]=[p.ri];if(p.rr)rr[p.id]=p.rr});return{rq,rr,n:S.n}}
 function racePush(){hostState.x=racePayload();hostPush({})}
 function raceScore(p,c,ms){const Q=p.rq[p.ri];const dur=S.t*1000;ms=Math.max(0,Math.min(dur,+ms||dur));const ok=c===Q.cor;
  if(ok){p.streak++;p.best=Math.max(p.best||0,p.streak);p.correct++;p.gain=Math.round((points(ms,dur)+Math.min(500,(p.streak-1)*100))*MULT[Q.d||1]);p.score+=p.gain}else{p.streak=0;p.gain=0}
  p.ok=ok;p.rr=[p.ri,ok?1:0,Q.cor,p.gain];p.ri++;p.rt=Date.now();if(p.ri>=p.rq.length)p.done=true;
- beep(ok?760:300,.05,"triangle",.05)}
+ SND.play(ok?"lock":"tap",ok?.8:.6)}
 function raceInput(){
  if(S.phase!=="race")return;
  let ch=false;
@@ -1122,7 +1141,7 @@ function joinScreen(msg){
   if(!room){w.textContent="Can't connect from this view. Ask the host to invite you with Share, and open the link while signed in to Claude.";return}
   leaveRoom();
   window.__bbRole="player";try{R=await room.join("bb-"+code.toLowerCase())}catch(err){w.textContent=P2P?"No game found with code "+code+". Check the code and that the host's lobby is open.":"Couldn't join right now. Try again.";return}
-  S.phase="player";P.lastKey="";wake();try{sessionStorage.setItem("bb_join",JSON.stringify([code,name]))}catch(e){}
+  S.phase="player";P.lastKey="";SND.joined(true);wake();try{sessionStorage.setItem("bb_join",JSON.stringify([code,name]))}catch(e){}
   R.presence({role:"p",code,id:ME.id,name}).catch(()=>{});
   R.onPeers(playerSync);
   phoneWait("Looking for the host…");
@@ -1170,34 +1189,35 @@ function playerSync(){
  if(h.ph==="jdd"){
   if(x.pick!==ME.id)return phoneWait(`Daily Double! ${x.pn} is betting`,`<p class="muted">Only ${esc(x.pn)} answers this one.</p>`);
   show(`<div class="center" style="padding-top:6vh"><div class="dd" style="font-size:clamp(34px,10vw,56px)">Daily Double!</div><p style="font-size:18px;font-weight:700">Only you answer this ${esc(x.cat||"")} clue. How much do you bet?</p><div class="pgrid">${(x.opts||[]).map(v=>`<button class="btn" data-v="${v}">${v}</button>`).join("")}</div><p class="note">Right wins the bet. Wrong or no answer loses it.</p></div>`,"phone");
-  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{R&&R.presence({w:{k:h.k,v:+b.dataset.v}}).catch(()=>{});document.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);b.classList.add("pick");beep(600,.06,"triangle")});
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{R&&R.presence({w:{k:h.k,v:+b.dataset.v}}).catch(()=>{});document.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);b.classList.add("pick");SND.play("bet")});
   return;
  }
  if(h.ph==="fintro")return phoneWait("Final Brawl!",`<p class="muted">One hard clue in ${esc(x.cat||"")}. Get ready to bet.</p>`);
  if(h.ph==="fbet"){
   const sc=me?me[2]:0,max=Math.max(sc,500);const opts=[0,Math.round(max*.25/100)*100,Math.round(max*.5/100)*100,max].filter((v,i,a)=>a.indexOf(v)===i);
   show(`<div class="center" style="padding-top:5vh"><p class="pill" style="display:inline-block">Final Brawl · ${esc(x.cat||"")}</p><h2>Place your bet</h2><p class="muted">You have ${sc} points.</p><div class="pgrid">${opts.map(v=>`<button class="btn ${v===max?"":"alt"}" data-v="${v}">${v===max?"All in: "+v:v}</button>`).join("")}</div></div>`,"phone");
-  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{R&&R.presence({b:{k:h.k,v:+b.dataset.v}}).catch(()=>{});document.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);b.classList.add("pick");beep(600,.06,"triangle");$(".center h2").textContent="Bet locked"});
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{R&&R.presence({b:{k:h.k,v:+b.dataset.v}}).catch(()=>{});document.querySelectorAll("[data-v]").forEach(z=>z.disabled=true);b.classList.add("pick");SND.play("bet");$(".center h2").textContent="Bet locked"});
   return;
  }
  if(h.ph==="board")return phoneWait(me?`You're #${me[5]} with ${me[2]} points`:"Leaderboard on the big screen");
- if(h.ph==="end"){if(me&&me[5]===1)confetti();return phoneWait(me?(me[5]===1?"You won!":`You finished #${me[5]}`):"Game over",me?`<p class="gain">${me[2]} points</p>`:"")}
+ if(h.ph==="end"){if(me&&me[5]===1){confetti();SND.play("win")}return phoneWait(me?(me[5]===1?"You won!":`You finished #${me[5]}`):"Game over",me?`<p class="gain">${me[2]} points</p>`:"")}
 }
 function phonePick(h){
  const x=h.x;
  show(`<div class="center" style="padding-top:1vh"><h2 style="margin:0 0 6px">Your pick!</h2><p class="muted" style="margin:0">Tap a clue. 200 is easy, 1000 is hard.</p><div class="mjb" style="grid-template-columns:repeat(${x.cats.length},minmax(0,1fr))">${x.cats.map(c=>`<div class="mjh">${esc(c)}</div>`).join("")}${JV.map((v,r)=>x.cats.map((c,ci)=>`<button class="mjc" data-c="${ci}" data-r="${r}" ${x.done[ci][r]?"disabled":""}>${x.done[ci][r]?"":v}</button>`).join("")).join("")}</div></div>`,"phone");
- document.querySelectorAll(".mjc").forEach(b=>b.onclick=()=>{if(b.disabled)return;R&&R.presence({pk:{k:h.k,c:+b.dataset.c,r:+b.dataset.r}}).catch(()=>{});document.querySelectorAll(".mjc").forEach(z=>z.disabled=true);b.classList.add("on");beep(600,.06,"triangle")});
+ document.querySelectorAll(".mjc").forEach(b=>b.onclick=()=>{if(b.disabled)return;R&&R.presence({pk:{k:h.k,c:+b.dataset.c,r:+b.dataset.r}}).catch(()=>{});document.querySelectorAll(".mjc").forEach(z=>z.disabled=true);b.classList.add("on");SND.play("pick")});
 }
 function phoneQ(h,o={}){
+ S.phoneTick=!!h.race;
  const start=performance.now(),dur=h.dur||20000;
  show(`<div class="qtop"><span class="pill">${esc(h.q.c)}</span><span class="pill">${h.race?`${h.n+1}/${h.tot}`:h.ph==="q"?`${h.n+1}/${h.tot}`:h.ph==="fq"?"Final":(h.x&&h.x.val?h.x.val:"")}</span><span class="sp"></span><div class="timer" style="width:60px;height:60px"><svg width="60" height="60"><circle cx="30" cy="30" r="25" stroke="rgba(255,255,255,.2)" stroke-width="7" fill="none"/><circle id="ring" cx="30" cy="30" r="25" stroke="#ffd23f" stroke-width="7" fill="none" stroke-dasharray="157" stroke-dashoffset="0"/></svg><b id="tnum" style="font-size:20px"></b></div></div>
   <div class="qcard">${esc(h.q.t)}</div>
   <div class="ans">${h.q.ch.map((c,i)=>`<button class="an" data-i="${i}">${SHAPES[i]}<span>${esc(c)}</span></button>`).join("")}</div>
   ${o.hint?`<div class="row" style="justify-content:center;margin-top:10px"><button class="chip" id="hint">Hint: remove 2 wrong answers (${o.hint} left)</button></div>`:""}<div class="res" id="res"></div>`,"phone");
  const send=c=>{R&&R.presence({a:{k:h.k,c,ms:Math.round(performance.now()-start)}}).catch(()=>{})};
- document.querySelectorAll(".an").forEach(b=>b.onclick=()=>{if(P.picked!=null||b.disabled)return;P.picked=+b.dataset.i;P.pickK=h.k;send(P.picked);document.querySelectorAll(".an").forEach(x=>{x.disabled=true;if(x!==b)x.classList.add("dim")});b.classList.add("pick");const hb=$("#hint");if(hb)hb.disabled=true;$("#res").innerHTML='<span class="toast" style="background:rgba(255,255,255,.18)">Locked in</span>';beep(700,.06,"triangle")});
+ document.querySelectorAll(".an").forEach(b=>b.onclick=()=>{if(P.picked!=null||b.disabled)return;P.picked=+b.dataset.i;P.pickK=h.k;send(P.picked);document.querySelectorAll(".an").forEach(x=>{x.disabled=true;if(x!==b)x.classList.add("dim")});b.classList.add("pick");const hb=$("#hint");if(hb)hb.disabled=true;$("#res").innerHTML='<span class="toast" style="background:rgba(255,255,255,.18)">Locked in</span>';SND.hush();SND.play("lock")});
  if(P.picked!=null&&P.pickK===h.k&&P.picked>=0){const bs=document.querySelectorAll(".an");bs.forEach((x,i)=>{x.disabled=true;if(i!==P.picked)x.classList.add("dim")});bs[P.picked]&&bs[P.picked].classList.add("pick");const hb=$("#hint");if(hb)hb.disabled=true;$("#res").innerHTML='<span class="toast" style="background:rgba(255,255,255,.18)">Locked in</span>'}
- if($("#hint"))$("#hint").onclick=()=>{const hb=$("#hint");if(hb.disabled||P.picked!=null)return;hb.disabled=true;hb.textContent="Hint used";(o.hs||[]).forEach(i=>{const b=document.querySelectorAll(".an")[i];if(b){b.disabled=true;b.classList.add("dim")}});R&&R.presence({hu:{k:h.k}}).catch(()=>{});beep(880,.1,"triangle")};
+ if($("#hint"))$("#hint").onclick=()=>{const hb=$("#hint");if(hb.disabled||P.picked!=null)return;hb.disabled=true;hb.textContent="Hint used";(o.hs||[]).forEach(i=>{const b=document.querySelectorAll(".an")[i];if(b){b.disabled=true;b.classList.add("dim")}});R&&R.presence({hu:{k:h.k}}).catch(()=>{});SND.play("hint")};
  clearInterval(S.timer);
  const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring){clearInterval(S.timer);return}ring.setAttribute("stroke-dashoffset",157*Math.min(1,el/dur));const sc=Math.ceil(left/1000);if($("#tnum").textContent!=sc){$("#tnum").textContent=sc;hot(sc)}if(left<=0){clearInterval(S.timer);document.querySelectorAll(".an").forEach(x=>x.disabled=true);if(h.race&&P.picked==null){P.picked=-1;send(-1)}}};
  S.timer=setInterval(step,100);step();
@@ -1206,7 +1226,7 @@ function phoneRace(h,me){
  const x=h.x||{};const mine=(x.rq||{})[ME.id];const rr=(x.rr||{})[ME.id];
  if(!mine){if(P.lastKey!=="race-wait"){P.lastKey="race-wait";phoneWait("Race in progress","<p class='muted'>Hang on, your questions are coming.</p>")}return}
  const idx=mine[0];
- const fb=()=>{const q=P.rq;const ok=rr[1];ok?sfx.ok():sfx.no();show(`<div class="center" style="padding-top:12vh"><div class="toast ${ok?"ok":"no"}" style="font-size:30px">${ok?"Correct!":P.picked===-1?"Too slow":"Nope"}</div>${ok?`<div class="gain" style="margin-top:14px;font-size:40px">+${rr[3]}</div>`:q&&q.ch?`<p style="font-size:18px">Answer: <b>${esc(q.ch[rr[2]])}</b></p>`:""}</div>`,"phone")};
+ const fb=()=>{const q=P.rq;const ok=rr[1];ok?sfx.ok():P.picked===-1?sfx.late():sfx.no();show(`<div class="center" style="padding-top:12vh"><div class="toast ${ok?"ok":"no"}" style="font-size:30px">${ok?"Correct!":P.picked===-1?"Too slow":"Nope"}</div>${ok?`<div class="gain" style="margin-top:14px;font-size:40px">+${rr[3]}</div>`:q&&q.ch?`<p style="font-size:18px">Answer: <b>${esc(q.ch[rr[2]])}</b></p>`:""}</div>`,"phone")};
  const needFb=rr&&rr[0]===idx-1&&P.fbShown!==idx-1;
  if(mine.length===1){
   if(needFb){P.fbShown=idx-1;P.lastKey="race-fb-end";fb();setTimeout(()=>{if(S.phase==="player"){P.lastKey="";playerSync()}},1200);return}
