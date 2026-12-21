@@ -22,7 +22,7 @@ window.QH.an_new = (window.QH.an_new||[]).concat([
 "In Oshi no Ko, which former child actress, once famous as the '10-Second Crying Genius', joins the new B-Komachi?|Kana Arima|MEM-cho|Akane Kurokawa|Frill Shiranui|2",
 "In Blue Lock, which free-spirited dribbler says a 'monster' inside him guides his play?|Meguru Bachira|Hyoma Chigiri|Seishiro Nagi|Rensuke Kunigami|2",
 "In Mob Psycho 100, which school club does Mob join to build up his body?|Body Improvement Club|Telepathy Club|Student Council|Newspaper Club|2",
-"During the First-Class Mage Exam arc, Frieren explains that Zoltraak, now basic offensive magic, was once a terrifying demon's own 'killing magic'. Which demon, sealed by Frieren 80 years earlier, created it?|Qual|Aura|Linie|Draht|3",
+"Early in Frieren, the party unseals a demon who invented Zoltraak, a spell once feared as the Killing Magic that humanity has since turned into basic offensive magic. Which demon, sealed by Himmel's party 80 years earlier, created it?|Qual|Aura|Linie|Draht|3",
 "In Spy x Family, Loid's mission, Operation Strix, is to get close to a reclusive Ostanian politician through his son at Eden Academy. Who is that politician?|Donovan Desmond|Damian Desmond|Henry Henderson|Franky Franklin|3",
 "In Spy x Family, Yor takes assassination contracts from a secret organization whose leader is known only as the Shopkeeper. What is it called?|Garden|WISE|SSS|Red Circus|3",
 "In Solo Leveling, Jinwoo's first shadow knight is the red-plumed swordsman he defeats during his Job Change quest. What is the knight's name?|Igris|Beru|Tusk|Kaisel|3",

@@ -13,7 +13,7 @@ window.QB.mv_film = (window.QB.mv_film||[]).concat([
 "In Guardians of the Galaxy Vol. 2, who is revealed to be Peter Quill's biological father?|Ego|Yondu|Stakar Ogord|Taserface",
 "In Doctor Strange (2016), which dark dimensional ruler does Stephen Strange trap in a time loop by saying he has come to bargain?|Dormammu|Mephisto|Shuma-Gorath|Nightmare",
 "In Captain America: Civil War, the famous airport battle between the two Avenger factions takes place in which country?|Germany|Austria|Romania|Sokovia",
-"In Avengers: Infinity War, Thor travels to which dwarven forge world to forge a new weapon capable of killing Thanos?|Nidavellir|Svartalfheim|Vanaheim|Muspelheim"
+"In Avengers: Infinity War, Thor travels to which dwarven forge world to make a new weapon capable of killing Thanos?|Nidavellir|Svartalfheim|Vanaheim|Muspelheim"
 ]);
 window.QH.mv_film = (window.QH.mv_film||[]).concat([
 "In the post-credits scene of Iron Man (2008), which character waits in Tony's living room to talk to him about the Avengers Initiative?|Nick Fury|Phil Coulson|Maria Hill|Thaddeus Ross|2",
@@ -28,10 +28,10 @@ window.QH.mv_film = (window.QH.mv_film||[]).concat([
 "In the mid-credits scene of Spider-Man: Homecoming, an imprisoned Adrian Toomes refuses to reveal Spider-Man's identity to a fellow inmate played by Michael Mando. Who is that inmate?|Mac Gargan|Herman Schultz|Phineas Mason|Aaron Davis|3",
 "In Black Panther (2018), the man known as Erik Stevens visits the ancestral plane and speaks with his father N'Jobu. What Wakandan birth name did his father give him?|N'Jadaka|M'Baku|T'Chaka|W'Kabi|3",
 "In the post-credits scene of Thor (2011), Nick Fury shows a S.H.I.E.L.D. scientist the Tesseract, unaware that Loki is secretly controlling the scientist's mind. Which scientist is it?|Erik Selvig|Bruce Banner|Hank Pym|Arnim Zola|3",
-"The mid-credits scene of Spider-Man: Far From Home brings back J.K. Simmons as J. Jonah Jameson, who airs doctored footage that frames Spider-Man for murder. Who recorded that message blaming him?|Mysterio|Vulture|Electro|Chameleon|3",
+"The mid-credits scene of Spider-Man: Far From Home brings back J.K. Simmons as J. Jonah Jameson, who airs doctored footage that frames Spider-Man for murder and reveals his identity. Which dead villain recorded that footage?|Mysterio|Vulture|Electro|Chameleon|3",
 "A post-credits scene in Guardians of the Galaxy Vol. 2 shows Ayesha, High Priestess of the Sovereign, unveiling a golden being in a birthing pod meant to destroy the Guardians. What does she name him?|Adam|Magus|Nova|Quasar|3",
-"In Doctor Strange in the Multiverse of Madness, Strange is put on trial by the Illuminati of Earth-838. Which member is played by John Krasinski?|Reed Richards|Black Bolt|Charles Xavier|Captain Carter|3",
-"In Shang-Chi and the Legend of the Ten Rings, Wenwu is lured to the hidden village of Ta Lo by a voice he believes belongs to his late wife, played by Fala Chen. What was her name?|Ying Li|Ying Nan|Xialing|Katy|3",
-"The mid-credits scene of Eternals (2021) introduces the brother of Thanos, played by Harry Styles, who arrives alongside Pip the Troll. What is his name?|Eros|Kronos|Druig|A'lars|3",
-"In Avengers: Age of Ultron, Ultron forces geneticist Helen Cho to grow a synthetic vibranium body in her Regeneration Cradle, a body that becomes the Vision. In which city is her lab?|Seoul|Johannesburg|Tokyo|Novi Grad|3"
+"In Avengers: Age of Ultron, Ultron forces geneticist Helen Cho to grow a synthetic vibranium body in her Regeneration Cradle, a body that becomes the Vision. In which city is her lab?|Seoul|Johannesburg|Tokyo|Novi Grad|3",
+"In Iron Man 2, a dying Tony Stark finds the structure of a brand new element hidden in a scale model his father left behind. What does the model show?|The 1974 Stark Expo|The Stark Tower plans|The Manhattan Project|The 1939 World's Fair|3",
+"The final scene of The Incredible Hulk (2008) has a surprise visitor walk into a bar and tell a sulking General Thaddeus Ross that a team is being put together. Who is the visitor?|Tony Stark|Nick Fury|Phil Coulson|Steve Rogers|3",
+"In Ant-Man (2015), Scott Lang breaks into what he thinks is an old Stark warehouse to steal a device, only to find it is the new Avengers base. Which Avenger does he fight there?|Falcon|War Machine|Black Widow|Hawkeye|3"
 ]);
