@@ -85,6 +85,9 @@ input[type=text]:focus{outline:none;border-color:var(--sun)}
 .timer{position:relative;width:78px;height:78px;flex:none}
 .timer svg{transform:rotate(-90deg)}
 .timer b{position:absolute;inset:0;display:grid;place-items:center;font:400 28px Bungee}
+.timer.hot{transform:scale(1.25);transition:transform .2s}
+.timer.hot b{color:#ff3b3b;animation:hot5 1s steps(1) infinite;text-shadow:0 0 12px rgba(255,59,59,.8)}
+@keyframes hot5{0%{opacity:1}55%{opacity:.15}}
 .qcard{background:#fff;color:var(--cardInk);border-radius:26px;padding:clamp(20px,4vw,40px);margin:16px 0;font-weight:800;font-size:clamp(22px,3.4vw,38px);line-height:1.2;box-shadow:0 8px 0 rgba(0,0,0,.25);text-align:center;min-height:150px;display:grid;place-items:center;animation:pop .5s}
 .ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .an{display:flex;align-items:center;gap:14px;text-align:left;min-height:84px;padding:14px 18px;border-radius:20px;font-weight:800;font-size:clamp(17px,2.2vw,24px);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.28);animation:pop .45s backwards;transition:transform .12s,opacity .2s,filter .2s}
@@ -161,6 +164,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
   <button class="logo" id="home">Brain<b>Brawl</b></button>
   <span class="sp"></span>
   <button class="icon" id="fs" hidden aria-label="Full screen" title="Full screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="icon" id="mus" aria-label="Music on or off" title="Music"></button>
   <button class="icon" id="mute" aria-label="Sound on or off" title="Sound"></button>
   
 </header>
@@ -181,6 +185,11 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
 <script src="q6c.js"></script>
 <script src="q7a.js"></script>
 <script src="q7b.js"></script>
+<script src="lotr_fel.js"></script>
+<script src="lotr_war.js"></script>
+<script src="lotr_geo.js"></script>
+<script src="lotr_lore.js"></script>
+<script src="lotr_film.js"></script>
 <script>
 {
 const QB=window.QB||{};const MOBILE=!!window.BB_MOBILE;if(MOBILE)document.body.classList.add("m");
@@ -189,7 +198,8 @@ const CATS=[
  ["sci","Science","#16a9c9"],["space","Space","#5b4bd8"],["mov","Movies","#e2364e"],["tv","TV Shows","#d4508f"],
  ["mus","Music","#ef5da8"],["spo","Sports","#2f9e44"],["vg","Video Games","#7a3cf0"],["ani","Anime & Manga","#f0517a"],
  ["pop","Pop Culture & News 2025–26","#ff8a00"],["food","Food & Drink","#e8590c"],["ani2","Animals","#5c940d"],["tech","Tech & Internet","#1c7ed6"],
- ["marvel","Marvel & MCU","#e62429"],["dc","DC Comics & Films","#0476f2"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"]
+ ["marvel","Marvel & MCU","#e62429"],["dc","DC Comics & Films","#0476f2"],
+ ["lotr_fel","LOTR: Hobbits & Fellowship","#5f8a2e"],["lotr_war","LOTR: Battles & Villains","#8f2323"],["lotr_geo","LOTR: Places of Middle-earth","#2f7d6d"],["lotr_lore","LOTR: Rings, Elves & Lore","#b8901f"],["lotr_film","LOTR: Films & Shows","#54459e"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"]
 ].filter(c=>(QB[c[0]]||[]).length+(window.QH&&window.QH[c[0]]||[]).length);
 const QH=window.QH||{};
 const BANK=Object.fromEntries(CATS.map(c=>[c[0],[...(QB[c[0]]||[]).map(s=>({s,d:1})),...(QH[c[0]]||[]).map(s=>{const p=s.split("|");return{s:p.slice(0,5).join("|"),d:+p[5]===3?3:2}})]]));
@@ -201,6 +211,7 @@ const inDiff=o=>S.mode==="jeop"?true:S.diff==="hard"?o.d===3:o.d===1;
 const COLORS=["#ff5a4e","#ffb627","#12b5a0","#e83fbf","#5b4bd8","#1c7ed6","#2f9e44","#ff8a00","#c2255c","#16a9c9","#a0522d","#7a3cf0"];
 const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 5 36 34H4z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="4" fill="#fff"/></svg>'];
 const $=s=>document.querySelector(s);
+function hot(sec){const t=document.querySelector(".timer");const h=sec<=5&&sec>0;if(t)t.classList.toggle("hot",h);if(h)sfx.tick()}
 const app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=()=>{try{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}catch(e){return Math.random()}};
@@ -218,9 +229,35 @@ let muted=store.get("mute",false),actx=null;
 const setMuteIcon=()=>$("#mute").innerHTML=muted?'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9l5 6m0-6-5 6" stroke="#fff" stroke-width="2"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none"/></svg>';
 setMuteIcon();
 {const fsb=$("#fs"),de=document.documentElement;if(MOBILE&&document.fullscreenEnabled&&de.requestFullscreen){fsb.hidden=false;fsb.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else de.requestFullscreen({navigationUI:"hide"}).then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>{})}}}
-$("#mute").onclick=()=>{muted=!muted;store.set("mute",muted);setMuteIcon();beep(660,.08)};
+$("#mute").onclick=()=>{muted=!muted;store.set("mute",muted);setMuteIcon();beep(660,.08);muted?musStop():musMaybe()};
+/* original game-show loop, made in code (not anyone's soundtrack) */
+const MUS={on:store.get("music",true),playing:false,g:null,next:0,step:0,iv:null,noise:null};
+const setMusIcon=()=>{const b=$("#mus");if(b){b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V6l11-2v12" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="17.5" cy="16" r="2.8"/></svg>';b.style.opacity=MUS.on?1:.45}};
+setMusIcon();
+$("#mus").onclick=()=>{MUS.on=!MUS.on;store.set("music",MUS.on);setMusIcon();MUS.on?musMaybe(true):musStop()};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const PROG=[[48,[60,64,67]],[45,[57,60,64]],[41,[57,60,65]],[43,[59,62,67]]];
+const LEAD=[72,76,79,76,72,76,79,84,69,72,76,72,69,72,76,81,65,69,72,69,65,69,72,77,67,71,74,71,67,71,74,79];
+const SPB=60/124/4;
+function musMaybe(force){if(force||["q","jq","jboard","njboard","njq","race","lobby","board","rev","jrev","njrev","pass","intro","fq","nfq","nfbet","fbet"].includes(S.phase))musStart()}
+function musStart(){if(!MUS.on||muted||MUS.playing)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==="suspended")c.resume();
+ MUS.g=c.createGain();MUS.g.gain.setValueAtTime(0.0001,c.currentTime);MUS.g.gain.linearRampToValueAtTime(.08,c.currentTime+1.2);MUS.g.connect(c.destination);
+ if(!MUS.noise){const b=c.createBuffer(1,c.sampleRate*.25,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.noise=b}
+ MUS.next=c.currentTime+.06;MUS.step=0;MUS.playing=true;MUS.iv=setInterval(musTick,25)}catch(e){}}
+function musStop(){if(!MUS.playing)return;MUS.playing=false;clearInterval(MUS.iv);try{const g=MUS.g;g.gain.setTargetAtTime(0.0001,actx.currentTime,.15);setTimeout(()=>{try{g.disconnect()}catch(e){}},900)}catch(e){}}
+function mTone(t,f,d,type,v){const c=actx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+d+.03)}
+function mNoise(t,d,v,hp){const c=actx,s=c.createBufferSource();s.buffer=MUS.noise;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=hp;const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(MUS.g);s.start(t);s.stop(t+d+.03)}
+function mKick(t){const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.2);o.connect(g);g.connect(MUS.g);o.start(t);o.stop(t+.22)}
+function musTick(){const c=actx;if(!c||!MUS.playing)return;try{while(MUS.next<c.currentTime+.15){const s=MUS.step%64,t=MUS.next,bar=Math.floor(s/16),b16=s%16,[root,ch]=PROG[bar];
+ if(b16%4===0)mKick(t);
+ if(b16===4||b16===12)mNoise(t,.13,.32,1400);
+ if(b16%2===0)mNoise(t,.035,.1,7000);
+ if(b16%2===0)mTone(t,hz(root-12+(b16%4===2?12:0)),.17,"triangle",.45);
+ if(b16%4===2)ch.forEach(m=>mTone(t,hz(m),.1,"square",.045));
+ if(b16%2===0&&Math.floor(MUS.step/64)%2===1)mTone(t,hz(LEAD[bar*8+b16/2]),.13,"sine",.11);
+ MUS.next+=SPB;MUS.step++}}catch(e){}}
 function beep(f,d,type="sine",vol=.12,when=0){if(muted)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+when;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}catch(e){}}
-const sfx={ok(){beep(523,.12,"triangle");beep(784,.2,"triangle",.12,.1)},no(){beep(220,.25,"sawtooth",.07)},tick(){beep(1200,.03,"square",.03)},go(){[392,523,659].forEach((f,i)=>beep(f,.15,"triangle",.1,i*.09))},win(){[523,659,784,1046].forEach((f,i)=>beep(f,.25,"triangle",.1,i*.12))}};
+const sfx={ok(){beep(523,.12,"triangle");beep(784,.2,"triangle",.12,.1)},no(){beep(220,.25,"sawtooth",.07)},tick(){beep(988,.11,"square",.09)},go(){[392,523,659].forEach((f,i)=>beep(f,.15,"triangle",.1,i*.09))},win(){[523,659,784,1046].forEach((f,i)=>beep(f,.25,"triangle",.1,i*.12))}};
 
 /* confetti */
 const cf=$("#cf"),cx=cf.getContext("2d");let parts=[],cfRun=false;
@@ -248,7 +285,7 @@ $("#home").onclick=()=>{leaveRoom();home()};
 
 /* ---------- home ---------- */
 function home(){
- S.phase="home";
+ S.phase="home";musStop();
  show(`<section class="hero">
   <div>
    <h1>Brain<b>Brawl</b></h1>
@@ -281,7 +318,7 @@ function setup(){
  if(S.mode!=="jeop"&&!styles.some(s=>s[0]===S.mode))S.mode="local";
  show(`<h2>${head}</h2>
  ${S.mode==="jeop"?(NET?`<div class="lbl">Who's playing?</div><div class="row" id="sRow">${[["0",MOBILE?"Pass & play":"One screen"],["1","Phones"]].map(([v,l])=>`<button class="chip jn ${(S.jnet?"1":"0")===v?"on":""}" data-v="${v}">${l}</button>`).join("")}</div>`:""):`<div class="lbl">Who's playing?</div><div class="row" id="sRow">${styles.map(([v,l])=>`<button class="chip ${S.mode==v?"on":""}" data-v="${v}">${l}</button>`).join("")}</div>`}
- <p class="muted">${S.mode==="jeop"&&S.jnet?"Everyone plays on their own phone. The picker chooses a clue on their phone, then everyone answers at once: right answers win the value, wrong ones lose half, and the fastest right answer picks next. Daily Doubles, jackpots, hints and a Final Brawl are in.":S.mode==="party"?"Everyone answers the same question on their own phone. Friends join with a code or QR. No account needed.":S.mode==="race"?"Everyone gets their own questions on their own phone and races through them. Fast right answers score the most.":S.mode==="jeop"?"Pick categories. The board uses 5 of them at random, with clues from 200 (easy) to 1000 (hard). Wrong answers lose the value. Each player gets 2 hints, and 2 Daily Doubles, 2 Mystery Jackpots and a Final Brawl wager are waiting.":S.mode==="local"?"Each turn, a player picks one of two categories and answers their own question. Pick the categories in play.":"Pick your categories. All-in-one mixes everything."}</p>
+ <p class="muted">${S.mode==="jeop"&&S.jnet?"Everyone plays on their own phone. The picker chooses a clue on their phone, then everyone answers at once: right answers win the value, wrong answers or no answer lose half, and the fastest right answer picks next. Daily Doubles, jackpots, hints and a Final Brawl are in.":S.mode==="party"?"Everyone answers the same question on their own phone. Friends join with a code or QR. No account needed.":S.mode==="race"?"Everyone gets their own questions on their own phone and races through them. Fast right answers score the most.":S.mode==="jeop"?"Pick categories. The board uses 5 of them at random, with clues from 200 (easy) to 1000 (hard). Wrong answers, or running out of time, lose the value. Each player gets 2 hints, and 2 Daily Doubles, 2 Mystery Jackpots and a Final Brawl wager are waiting.":S.mode==="local"?"Each turn, a player picks one of two categories and answers their own question. Pick the categories in play.":"Pick your categories. All-in-one mixes everything."}</p>
  <div class="cats">
   <button class="cat all ${allOn?"":"off"}" id="all"><span class="nm">All-in-one mix</span><span class="sp"></span><span class="ct" style="font-size:15px;font-weight:700">${CATS.reduce((n,c)=>n+BANK[c[0]].filter(inDiff).length,0)} questions</span><span class="ck">✓</span></button>
   ${CATS.map(c=>`<button class="cat ${S.cats.has(c[0])?"":"off"}" data-k="${c[0]}" style="--c:${c[2]}"><span class="nm">${esc(c[1])}</span><span class="ct">${BANK[c[0]].filter(inDiff).length} questions</span><span class="ck">✓</span></button>`).join("")}
@@ -358,6 +395,7 @@ function fiftyFifty(Q){const wrong=shuffle([0,1,2,3].filter(i=>i!==Q.cor)).slice
 
 /* ---------- game (solo / versus / couch / phones) ---------- */
 function startGame(){
+ musStart();
  S.i=0;S.lives=3;S.used=new Set();
  S.players.forEach(p=>Object.assign(p,{score:0,streak:0,best:0,gain:0,ok:null,correct:0,hints:null,ll:S.mode==="solo"?{fifty:1,skip:1,time:1}:S.mode==="local"?{fifty:1,time:1}:{}}));
  S.qs=S.mode==="local"?new Array(S.rounds*S.players.length).fill(null):buildQs();
@@ -412,7 +450,7 @@ function askQ(skipIntro){
   if($("#ls"))$("#ls").onclick=()=>{if(!ll.skip||S.phase!=="q")return;ll.skip--;S.phase="skip";cancelAnimationFrame(S.raf);beep(500,.1,"triangle");nextQ()};
  }
  let lastSec=S.t;
- const step=()=>{const el=performance.now()-S.qStart,left=Math.max(0,S.dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/S.dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f");const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;$("#tnum").textContent=sec;if(sec<=5&&sec>0)sfx.tick()}if(left<=0){reveal();return}S.raf=requestAnimationFrame(step)};
+ const step=()=>{const el=performance.now()-S.qStart,left=Math.max(0,S.dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/S.dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f");const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;$("#tnum").textContent=sec;hot(sec)}if(left<=0){reveal();return}S.raf=requestAnimationFrame(step)};
  S.raf=requestAnimationFrame(step);
  if(S.mode==="couch"){window.removeEventListener("keydown",couchKey);window.addEventListener("keydown",couchKey)}
 }
@@ -490,6 +528,7 @@ function setupFromLobby(){setup();}
 /* ---------- jeopardy ---------- */
 const JV=[200,400,600,800,1000],JD=[1,1,2,3,3];
 function startJeopardy(){
+ musStart();
  S.used=new Set();
  const cats=shuffle([...S.cats]).slice(0,5);
  const cells=cats.map(k=>JV.map((v,r)=>{const q=drawFor(k,JD[r]===1?"easy":JD[r]===2?"medium":"hard");return{v,q,done:false,dd:false,jp:false}}));
@@ -536,7 +575,7 @@ function jAsk(cell,wager){
  const start=performance.now();let lastSec=S.t;
  $("#hint").onclick=()=>{if(!cp.hints||S.phase!=="jq")return;cp.hints--;fiftyFifty(Q);$("#hint").disabled=true;$("#hint").textContent=`Hint used (${cp.hints} left)`};
  const done=pick=>{if(S.phase!=="jq")return;S.phase="jrev";cancelAnimationFrame(S.raf);cell.done=true;$("#hint").disabled=true;
-  const ok=pick===Q.cor;const delta=ok?val:pick==null&&!wager?0:-val;cp.score+=delta;
+  const ok=pick===Q.cor;const delta=ok?val:-val;cp.score+=delta;
   let bonus=0,fire=false;if(ok){cp.correct++;cp.streak++;if(cp.streak%3===0){bonus=300;fire=true;cp.score+=300}}else cp.streak=0;
   document.querySelectorAll(".an").forEach((b,i)=>{b.disabled=true;b.classList.add(i===Q.cor?"right":"dim");if(i===pick&&!ok)b.classList.add("pick")});
   $("#res").innerHTML=(ok?`<span class="toast ok">Correct</span><span class="gain">+${val}</span>`:`<span class="toast no">${pick==null?"Time's up":"Wrong"}</span>${delta?`<span class="gain" style="color:#ffb3b3">${delta}</span>`:""}<span>Answer: <b>${esc(Q.ch[Q.cor])}</b></span>`)+(fire?`<span class="pill" style="background:#e8590c">3 in a row: +300 bonus</span>`:"")+`<span id="jpz"></span><button class="btn" id="next">Back to board</button>`;
@@ -545,7 +584,7 @@ function jAsk(cell,wager){
   $("#next").onclick=()=>{J.turn++;jBoard()};
  };
  document.querySelectorAll(".an").forEach(b=>b.onclick=()=>{if(b.disabled)return;b.classList.add("pick");done(+b.dataset.i)});
- const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*(el/dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f");const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;$("#tnum").textContent=sec;if(sec<=5&&sec>0)sfx.tick()}if(left<=0){done(null);return}S.raf=requestAnimationFrame(step)};
+ const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*(el/dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f");const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;$("#tnum").textContent=sec;hot(sec)}if(left<=0){done(null);return}S.raf=requestAnimationFrame(step)};
  S.raf=requestAnimationFrame(step);
 }
 /* final round: everyone bets, everyone answers the same hard clue in secret, one at a time */
@@ -572,7 +611,7 @@ function finalAnswer(){
   const lock=pick=>{if(S.phase!=="fq")return;S.phase="flock";cancelAnimationFrame(S.raf);F.picks[F.i]=pick;beep(700,.08,"triangle");F.i++;
    if(F.i<S.players.length)splash("Locked in",`Pass to ${esc(S.players[F.i].name)}.`,1400,finalAnswer,"#fff");else finalReveal()};
   document.querySelectorAll(".an").forEach(b=>b.onclick=()=>lock(+b.dataset.i));
-  const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*(el/dur));$("#tnum").textContent=Math.ceil(left/1000);if(left<=0){lock(null);return}S.raf=requestAnimationFrame(step)};
+  const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring)return;ring.setAttribute("stroke-dashoffset",207.3*(el/dur));const sc=Math.ceil(left/1000);if($("#tnum").textContent!=sc){$("#tnum").textContent=sc;hot(sc)}if(left<=0){lock(null);return}S.raf=requestAnimationFrame(step)};
   S.raf=requestAnimationFrame(step);
  };
  if(S.players.length>1){S.phase="fwait";show(`<div class="center" style="padding-top:12vh"><div class="av" style="width:90px;height:90px;font-size:40px;margin:0 auto 14px;background:${colorFor(p.name)}">${initials(p.name)}</div><h2>${esc(p.name)}, your turn</h2><p class="muted">Everyone else, look away.</p><button class="btn big" id="go">Show me the clue</button></div>`);$("#go").onclick=ready}else ready();
@@ -595,10 +634,10 @@ let wl=null;async function wake(){try{if(navigator.wakeLock&&!wl){wl=await navig
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&(S.net||S.phase==="player"))wake()});
 const timerSvg=t=>`<div class="timer"><svg width="78" height="78"><circle cx="39" cy="39" r="33" stroke="rgba(255,255,255,.2)" stroke-width="8" fill="none"/><circle id="ring" cx="39" cy="39" r="33" stroke="#ffd23f" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="0"/></svg><b id="tnum">${t}</b></div>`;
 /* interval timer (keeps running if the host tab is in the background) */
-function runTimer(dur,onEnd){const start=Date.now();let lastSec=-1;clearInterval(S.timer);const step=()=>{const el=Date.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(ring){ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f")}const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;const t=$("#tnum");if(t)t.textContent=sec;if(sec<=5&&sec>0)sfx.tick()}if(left<=0){clearInterval(S.timer);onEnd()}};S.timer=setInterval(step,100);step()}
+function runTimer(dur,onEnd){const start=Date.now();let lastSec=-1;clearInterval(S.timer);const step=()=>{const el=Date.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(ring){ring.setAttribute("stroke-dashoffset",207.3*Math.min(1,el/dur));ring.setAttribute("stroke",left<5000?"#ff4d4d":"#ffd23f")}const sec=Math.ceil(left/1000);if(sec!==lastSec){lastSec=sec;const t=$("#tnum");if(t)t.textContent=sec;hot(sec)}if(left<=0){clearInterval(S.timer);onEnd()}};S.timer=setInterval(step,100);step()}
 async function hostLobby(){
  if(!(R&&S.code)){leaveRoom();S.code=newCode();S.players=[];}
- S.phase="lobby";drawLobby();
+ S.phase="lobby";drawLobby();musStart();
  if(R){hostPush({ph:"lobby"});return refreshPlayers()}
  const room=await withTimeout(getRoom(),15000);
  if(S.phase!=="lobby")return;
@@ -746,7 +785,7 @@ function njAsk(cell,wager){
  show(`<div class="qtop"><span class="pill" style="background:${cat[2]}">${esc(cat[1])}</span><span class="pill" style="background:var(--sun);color:#1b1b1b">${wager?"Bet "+val:val}</span>${cell.jp?`<span class="pill" style="background:#ff8a00">Mystery Jackpot</span>`:""}${ddp?`<span class="pill" style="background:${colorFor(ddp.name)}">Daily Double: ${esc(ddp.name)}</span>`:""}<span class="sp"></span><span class="pill" id="answered">0 of ${tot} answered</span>${timerSvg(S.t)}</div>
   <div class="qcard">${esc(Q.q)}</div>
   <div class="ans">${Q.ch.map((c,i)=>`<button class="an" data-i="${i}" disabled>${SHAPES[i]}<span>${esc(c)}</span></button>`).join("")}</div>
-  <div class="res" id="res"><span class="note">${ddp?"":"Answer on your phones. Right answers win "+val+", wrong ones lose "+Math.round(val/2)+". Fastest right answer picks next."}</span></div>`);
+  <div class="res" id="res"><span class="note">${ddp?"":"Answer on your phones. Right answers win "+val+". Wrong or no answer loses "+Math.round(val/2)+". Fastest right answer picks next."}</span></div>`);
  const hs=shuffle([0,1,2,3].filter(i=>i!==Q.cor)).slice(0,2);
  S.qStart=performance.now();
  hostPush({ph:"jq",q:{t:Q.q,c:cat[1],ch:Q.ch},dur,x:{val,dd:ddp?ddp.id:null,ddn:ddp?ddp.name:"",hs,jp:cell.jp?1:0}});S.qk=S.k;
@@ -757,7 +796,7 @@ function njReveal(){
  if(S.phase!=="njq")return;S.phase="njrev";clearInterval(S.timer);
  const {cell,val,dd}=S.cur,Q=cell.q,J=S.jb;cell.done=true;
  const who=dd?S.players.filter(p=>p.id===dd):S.players;
- who.forEach(p=>{const ok=!!p.ans&&p.ans.c===Q.cor;p.ok=ok;let d=ok?val:p.ans?-(dd?val:Math.round(val/2)):(dd?-val:0);
+ who.forEach(p=>{const ok=!!p.ans&&p.ans.c===Q.cor;p.ok=ok;let d=ok?val:-(dd?val:Math.round(val/2));
   if(ok){p.correct++;p.streak++;p.best=Math.max(p.best||0,p.streak);if(p.streak%3===0){d+=300;p.fire=1}}else p.streak=0;p.gain=d;p.score+=d});
  const right=who.filter(p=>p.ok).sort((a,b)=>a.ans.ms-b.ans.ms);
  const fast=right[0]||null;if(fast)J.ctl=fast.id;
@@ -809,6 +848,7 @@ function nFinalReveal(){
 /* ---------- phone race: everyone gets their own questions ---------- */
 function raceList(n){let pool=poolFor([...S.cats],S.diff);if(pool.length<n)pool=poolFor([...S.cats],"all");const pick=shuffle(freshOf(pool,n)).slice(0,n);markSeen(pick);return pick.map(([k,o])=>parseQ(k,o))}
 function startRace(){
+ musStart();
  S.i=0;S.used=new Set();S.net=true;const n=S.n;
  let pool=poolFor([...S.cats],S.diff);const need=n*S.players.length;if(pool.length<need)pool=poolFor([...S.cats],"all");
  const pick=shuffle(freshOf(pool,need));markSeen(pick.slice(0,need));
@@ -951,7 +991,7 @@ function phoneQ(h,o={}){
  if(P.picked!=null&&P.pickK===h.k&&P.picked>=0){const bs=document.querySelectorAll(".an");bs.forEach((x,i)=>{x.disabled=true;if(i!==P.picked)x.classList.add("dim")});bs[P.picked]&&bs[P.picked].classList.add("pick");const hb=$("#hint");if(hb)hb.disabled=true;$("#res").innerHTML='<span class="toast" style="background:rgba(255,255,255,.18)">Locked in</span>'}
  if($("#hint"))$("#hint").onclick=()=>{const hb=$("#hint");if(hb.disabled||P.picked!=null)return;hb.disabled=true;hb.textContent="Hint used";(o.hs||[]).forEach(i=>{const b=document.querySelectorAll(".an")[i];if(b){b.disabled=true;b.classList.add("dim")}});R&&R.presence({hu:{k:h.k}}).catch(()=>{});beep(880,.1,"triangle")};
  clearInterval(S.timer);
- const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring){clearInterval(S.timer);return}ring.setAttribute("stroke-dashoffset",157*Math.min(1,el/dur));$("#tnum").textContent=Math.ceil(left/1000);if(left<=0){clearInterval(S.timer);document.querySelectorAll(".an").forEach(x=>x.disabled=true);if(h.race&&P.picked==null){P.picked=-1;send(-1)}}};
+ const step=()=>{const el=performance.now()-start,left=Math.max(0,dur-el);const ring=$("#ring");if(!ring){clearInterval(S.timer);return}ring.setAttribute("stroke-dashoffset",157*Math.min(1,el/dur));const sc=Math.ceil(left/1000);if($("#tnum").textContent!=sc){$("#tnum").textContent=sc;hot(sc)}if(left<=0){clearInterval(S.timer);document.querySelectorAll(".an").forEach(x=>x.disabled=true);if(h.race&&P.picked==null){P.picked=-1;send(-1)}}};
  S.timer=setInterval(step,100);step();
 }
 function phoneRace(h,me){

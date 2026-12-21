@@ -1,0 +1,41 @@
+window.QB = window.QB || {}; window.QH = window.QH || {};
+window.QB.lotr_fel = (window.QB.lotr_fel||[]).concat([
+"What false name does Frodo travel under when the hobbits arrive in Bree?|Mr. Underhill|Mr. Hornblower|Mr. Took|Mr. Burrows",
+"What is the name of the pony Sam leads from Bree all the way to the West-gate of Moria?|Bill|Stybba|Arod|Brego",
+"What gift does Galadriel give Gimli when the Fellowship leaves Lothlorien?|Three strands of her hair|A phial of starlight|A silver belt|An Elven bow",
+"Pippin's father Paladin holds what hereditary office, the highest in the Shire?|The Thain|The Mayor|Master of Buckland|First Shirriff",
+"Merry's family lives in what region east of the Brandywine River, outside the Shire's original borders?|Buckland|Tookland|The Westfarthing|The Marish",
+"Besides his sword, what armor does Bilbo give Frodo in Rivendell before the quest?|A mithril shirt|A dwarven helm|A leather jerkin|A Numenorean shield",
+"What is the name of Gandalf's horse, chief of the Mearas?|Shadowfax|Hasufel|Snowmane|Felarof",
+"In which Shire village does Sam's father, the Gaffer, live on Bagshot Row?|Hobbiton|Bywater|Michel Delving|Frogmorton",
+"As a boy, Frodo was caught stealing mushrooms and chased off by whose dogs?|Farmer Maggot|Farmer Cotton|Ted Sandyman|Odo Proudfoot",
+"Whom does Sam marry after returning to the Shire?|Rose Cotton|Diamond of Long Cleeve|Estella Bolger|Lobelia Bracegirdle",
+"Gimli's father journeyed to Erebor with Thorin's company. What was his name?|Gloin|Oin|Balin|Dwalin",
+"In the books, the prophetic dream that sent Boromir to Rivendell came first to whom?|Faramir|Denethor|Elrond|Imrahil",
+"Who is Legolas' father, King of the Elves of Mirkwood?|Thranduil|Thingol|Celeborn|Gil-galad",
+"What does Galadriel give Sam that he later uses to restore the Shire's trees?|A box of earth|A phial of starlight|A rope of hithlain|An elf-stone brooch",
+"At what age does a hobbit come of age?|33|21|25|50",
+"What is the name of Aragorn's sword, reforged from the shards of Narsil?|Anduril|Anglachel|Herugrim|Glamdring"
+]);
+window.QH.lotr_fel = (window.QH.lotr_fel||[]).concat([
+"What is the name of the great ancestral smial of Merry's family, dug into Buckhill beside the Brandywine?|Brandy Hall|Great Smials|Crickhollow|Undertowers|2",
+"In the books, Frodo buys a small house in Buckland as a cover story for leaving Bag End. Where is it?|Crickhollow|Bucklebury|Stock|Newbury|2",
+"In the books, to whom does Frodo sell Bag End before setting out?|The Sackville-Bagginses|The Proudfoots|The Bolgers|The Boffins|2",
+"What Elvish name, meaning 'hope', was Aragorn given as a boy in Rivendell?|Estel|Elessar|Thorongil|Telcontar|2",
+"Bilbo's maternal grandfather was the famous Old Took, Thain of the Shire. What was his first name?|Gerontius|Isengrim|Fortinbras|Isumbras|2",
+"Which hobbit stabbed the Witch-king of Angmar on the Pelennor Fields, letting Eowyn strike the killing blow?|Merry|Pippin|Sam|Frodo|2",
+"The Appendices say the mound where the Barrow-wight trapped Frodo and his friends was the grave of the last prince of a fallen Dunedain kingdom. Which kingdom?|Cardolan|Arthedain|Rhudaur|Gondor|3",
+"Bilbo turned eleventy-one and Frodo came of age on the same night as Bilbo's Farewell Party. In what year of Shire Reckoning was that party held?|1401|1341|1418|1419|3",
+"After the Scouring of the Shire, Samwise Gamgee was elected Mayor in 1427 S.R. According to the Appendices, how many times in total did he hold that office?|Seven|Three|Five|Nine|3",
+"Sam's eldest child was born on 25 March, the anniversary of the Ring's destruction. Frodo suggested naming her after a small golden star-shaped flower of Lothlorien. What was her name?|Elanor|Niphredil|Goldilocks|Primrose|3",
+"Frodo was orphaned as a child when his parents drowned in a boating accident on the Brandywine River. What were their names?|Drogo and Primula|Bungo and Belladonna|Paladin and Eglantine|Saradoc and Esmeralda|3",
+"Gandalf's sword was found in the trolls' hoard in The Hobbit. Elrond identified it as a blade once worn by the king of a hidden Elven city. Which king?|Turgon|Fingon|Ecthelion|Thingol|3",
+"Long before the War of the Ring, Aragorn served in disguise under Thengel of Rohan and Ecthelion II of Gondor, leading the raid on Umbar. What name did he use?|Thorongil|Envinyatar|Strider|Elfstone|3",
+"The great horn Boromir carried was made from the horn of a wild ox of Araw, hunted in Rhun by an ancient Steward of Gondor. Who was that hunter?|Vorondil|Mardil|Cirion|Hurin of Emyn Arnen|3",
+"In the Fourth Age, Gimli brought Dwarves from Erebor to settle in Rohan and became lord of caverns he had praised after the Battle of the Hornburg. What are they called?|The Glittering Caves|The Paths of the Dead|The Dimrill Stair|The Iron Hills|3",
+"Appendix F says the hobbits' 'real' Westron names were translated. Sam's was Banazir Galbasi, and Merry's was Kalimac Brandagamba. What was Frodo's?|Maura Labingi|Bilba Labingi|Razanur Tuk|Kali Galbasi|3",
+"In the books, Merry and Pippin grew taller after drinking ent-draughts in Fangorn, surpassing the previous tallest hobbit on record, who stood four foot five and could ride a horse. Who was he?|Bandobras Took|Gerontius Took|Isengrim Took|Hamfast Gamgee|3",
+"According to the Tale of Years, on what date did the Fellowship of the Ring set out from Rivendell?|25 December|1 January|22 September|25 March|3",
+"After the war, Eomer and Eowyn honoured Merry with a title of the Riddermark, along with an ancient silver horn. What was the title?|Holdwine of the Mark|Ernil i Pheriannath|Thane of the Mark|Esquire of Edoras|3",
+"Gandalf tells Faramir that he has many names in many lands: Mithrandir among the Elves and Incanus in the South. What did the Dwarves call him?|Tharkun|Olorin|Lathspell|Greyhame|3"
+]);

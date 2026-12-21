@@ -1,0 +1,41 @@
+window.QB = window.QB || {}; window.QH = window.QH || {};
+window.QB.lotr_film = (window.QB.lotr_film||[]).concat([
+"Which actor played Samwise Gamgee in Peter Jackson's trilogy?|Sean Astin|Dominic Monaghan|Billy Boyd|Elijah Wood",
+"Which actor played the elf archer Legolas?|Orlando Bloom|Lee Pace|Luke Evans|Aidan Turner",
+"Which actress played Arwen, daughter of Elrond?|Liv Tyler|Cate Blanchett|Miranda Otto|Evangeline Lilly",
+"Which actress played Eowyn, shieldmaiden of Rohan?|Miranda Otto|Liv Tyler|Cate Blanchett|Evangeline Lilly",
+"Which actor played the dwarf Gimli and also voiced Treebeard?|John Rhys-Davies|Bernard Hill|Brad Dourif|Hugo Weaving",
+"Which actor played Boromir, who dies defending Merry and Pippin?|Sean Bean|Karl Urban|David Wenham|Bernard Hill",
+"Which actress played the elf queen Galadriel in Peter Jackson's films?|Cate Blanchett|Liv Tyler|Tilda Swinton|Miranda Otto",
+"Which actor played the younger Bilbo Baggins in The Hobbit trilogy?|Martin Freeman|James McAvoy|Benedict Cumberbatch|Simon Pegg",
+"Which actor provided the voice and motion capture for the dragon Smaug?|Benedict Cumberbatch|Lee Pace|Luke Evans|Stephen Fry",
+"Which actor played the treacherous Grima Wormtongue?|Brad Dourif|Hugo Weaving|Ian Holm|Karl Urban",
+"Which actor played Elrond, Lord of Rivendell?|Hugo Weaving|Christopher Lee|Lee Pace|John Noble",
+"Which actor played Thorin Oakenshield in The Hobbit films?|Richard Armitage|Aidan Turner|Lee Pace|Luke Evans",
+"Which actress played Tauriel, the elf created just for The Hobbit films?|Evangeline Lilly|Liv Tyler|Cate Blanchett|Morfydd Clark",
+"Bernard Hill played which king in The Two Towers and Return of the King?|Theoden|Denethor|Thranduil|Elessar",
+"Which character tells Gollum 'Po-tay-toes! Boil 'em, mash 'em, stick 'em in a stew'?|Samwise Gamgee|Merry Brandybuck|Pippin Took|Bilbo Baggins",
+"Which actor played Faramir, younger brother of Boromir?|David Wenham|Karl Urban|Craig Parker|Marton Csokas"
+]);
+window.QH.lotr_film = (window.QH.lotr_film||[]).concat([
+"Sung by Annie Lennox over the end credits of Return of the King, this song won the Oscar for Best Original Song. What is it called?|Into the West|May It Be|Gollum's Song|I See Fire|2",
+"Co-founded by Richard Taylor, this New Zealand company built the armor, weapons, creatures and prosthetics for the trilogy. Name it.|Weta Workshop|Industrial Light and Magic|Stan Winston Studio|Legacy Effects|2",
+"Which actor played the Elvenking Thranduil, father of Legolas, in The Hobbit films?|Lee Pace|Luke Evans|Richard Armitage|Aidan Turner|2",
+"Which actress plays the younger Galadriel in Amazon's The Rings of Power?|Morfydd Clark|Sophia Nomvete|Nazanin Boniadi|Markella Kavenagh|2",
+"Which legendary king of Rohan, voiced by Brian Cox, is the hero of the 2024 anime film The War of the Rohirrim?|Helm Hammerhand|Eorl the Young|Theoden|Frealaf|2",
+"After filming its first season in New Zealand, The Rings of Power moved production of season 2 to which country?|United Kingdom|Australia|Ireland|Canada|2",
+"Peter Jackson replaced his first choice for Aragorn after shooting began, deciding the actor looked too young to play a battle-worn ranger. Viggo Mortensen stepped in. Which Irish actor was originally cast?|Stuart Townsend|Colin Farrell|Cillian Murphy|Jonathan Rhys Meyers|3",
+"In The Two Towers, Aragorn finds the smoking Uruk-hai pyre and assumes Merry and Pippin are dead. His anguished scream was real, because Viggo Mortensen broke two toes on the take. What did he kick?|An Orc helmet|A fallen shield|A tree root|A boulder|3",
+"This cast member reread the books every year and could fairly claim a unique honor among the whole cast. He was the only one to have actually met J.R.R. Tolkien. Who was he?|Christopher Lee|Ian Holm|Ian McKellen|John Rhys-Davies|3",
+"Long before playing Bilbo in Fellowship of the Ring, this actor voiced Frodo in the BBC's acclaimed 1981 radio adaptation. Who was he?|Ian Holm|Bill Nighy|Michael Hordern|Robert Stephens|3",
+"Across all three Lord of the Rings films, the cast received just one Oscar acting nomination, for Best Supporting Actor for Fellowship of the Ring. Who earned it?|Ian McKellen|Viggo Mortensen|Andy Serkis|Sean Astin|3",
+"Fellowship of the Ring won four Oscars, including Best Cinematography. That award went to which Australian director of photography who shot the entire trilogy?|Andrew Lesnie|Roger Deakins|Dean Semler|John Seale|3",
+"Return of the King's Best Adapted Screenplay Oscar was shared by three writers. Alongside Peter Jackson and Fran Walsh, who was the third?|Philippa Boyens|Guillermo del Toro|Stephen Sinclair|Costa Botes|3",
+"Before Peter Jackson took the director's chair, The Hobbit spent roughly two years in development under another filmmaker, who left in 2010 but kept a co-writing credit. Who was he?|Guillermo del Toro|Alfonso Cuaron|Alejandro Gonzalez Inarritu|Robert Rodriguez|3",
+"Peter Jackson made cameos in all three films. In Fellowship he appears in the rain outside the Prancing Pony in Bree as the hobbits arrive. What is he eating?|A carrot|An apple|A turnip|A chicken leg|3",
+"The exterior shots of Mount Doom used a real volcano in Tongariro National Park on New Zealand's North Island. Which one?|Mount Ngauruhoe|Mount Ruapehu|Mount Taranaki|Mount Tongariro|3",
+"The War of the Rohirrim was directed by a Japanese filmmaker best known for Ghost in the Shell: Stand Alone Complex and Blade Runner: Black Lotus. Who is he?|Kenji Kamiyama|Mamoru Oshii|Makoto Shinkai|Hiroyuki Okiura|3",
+"Howard Shore won for Best Original Score on Fellowship and again on Return of the King, and shared the Best Original Song award too. How many Oscars did his trilogy work earn him in total?|3|2|4|5|3",
+"The Hobbit: An Unexpected Journey was shot and shown in a controversial high frame rate format, double the cinema standard. How many frames per second was it?|48|60|36|120|3",
+"Return of the King swept all 11 of its Oscar nominations, tying the record for most wins by a single film. It matched Ben-Hur and which other film?|Titanic|Braveheart|The English Patient|Gone with the Wind|3"
+]);

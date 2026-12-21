@@ -1,0 +1,41 @@
+window.QB = window.QB || {}; window.QH = window.QH || {};
+window.QB.lotr_lore = (window.QB.lotr_lore||[]).concat([
+"How many Rings of Power were given to the Dwarf-lords?|Seven|Nine|Three|Five",
+"Which Elven-smith of Eregion forged the Three Rings alone, without Sauron's hand upon them?|Celebrimbor|Feanor|Gil-galad|Glorfindel",
+"Which of the Three Elven Rings, the Ring of Water, did Galadriel bear?|Nenya|Narya|Vilya|Ring of Barahir",
+"By what Sindarin name, meaning 'Grey Pilgrim', did the Elves of Middle-earth know Gandalf?|Mithrandir|Olorin|Tharkun|Incanus",
+"What was Saruman's Elvish name, meaning 'man of craft'?|Curunir|Olorin|Aiwendil|Mithrandir",
+"Which Vala secretly made the Seven Fathers of the Dwarves before the Elves awoke?|Aule|Ulmo|Orome|Mandos",
+"Which Father of the Dwarves founded Khazad-dum and was called 'the Deathless'?|Durin|Thror|Thrain|Telchar",
+"Who was Arwen's mother, the daughter of Galadriel and Celeborn?|Celebrian|Idril|Nimrodel|Luthien",
+"Which Elvenking ruled the Woodland Realm of northern Mirkwood during the War of the Ring?|Thranduil|Thingol|Celeborn|Finrod",
+"Which Ent did Gandalf call the oldest living thing that still walks beneath the Sun?|Treebeard|Quickbeam|Skinbark|Leaflock",
+"What three jewels did Feanor craft to hold the light of the Two Trees of Valinor?|Silmarils|Palantiri|Elessars|Arkenstones",
+"What is the name of Tom Bombadil's wife, the River-daughter?|Goldberry|Nimrodel|Melian|Elwing",
+"The sword Narsil, later reforged as Anduril, originally belonged to which king?|Elendil|Isildur|Anarion|Gil-galad",
+"Which Elf-lord of Rivendell, who once slew a Balrog, was sent out to bring Frodo to the Ford of Bruinen?|Glorfindel|Erestor|Gildor|Ecthelion",
+"What was Radagast's name among the Maiar in Valinor?|Aiwendil|Olorin|Curumo|Alatar",
+"The inscription on the One Ring is written in which language?|Black Speech|Quenya|Sindarin|Westron"
+]);
+window.QH.lotr_lore = (window.QH.lotr_lore||[]).concat([
+"Which of the Three, the Ring of Fire set with a red stone, did Cirdan give to Gandalf when he landed at the Grey Havens?|Narya|Vilya|Nenya|Ring of Barahir|2",
+"Vilya, the mightiest of the Three, was borne by Elrond in the Third Age. Which High King of the Noldor held it before him?|Gil-galad|Finrod|Fingon|Turgon|2",
+"Radagast was chosen as one of the Istari at the urging of which Vala, the Giver of Fruits?|Yavanna|Varda|Nienna|Este|2",
+"In Valinor, Olorin dwelt in Lorien but often visited the house of which Vala, who taught him pity and patience?|Nienna|Este|Vaire|Varda|2",
+"Which heirloom of the Dunedain, given by Finrod Felagund to a Man who saved his life, passed down to Aragorn?|Ring of Barahir|Narya|Elessar|Evenstar|2",
+"Beren lost his hand while holding a Silmaril cut from Morgoth's Iron Crown. Which great wolf of Angband bit it off?|Carcharoth|Draugluin|Huan|Glaurung|2",
+"Feanor, eldest son of Finwe, was named Spirit of Fire. His mother poured so much of her strength into bearing him that she went to the Halls of Mandos. Name her.|Miriel|Indis|Nerdanel|Earwen|3",
+"Celebrimbor, the greatest smith of Eregion, was a grandson of Feanor. His father, called 'the Crafty', was Feanor's fifth son. Who was he?|Curufin|Celegorm|Maedhros|Caranthir|3",
+"In the Second Age Sauron came to the smiths of Eregion in fair form, offering them knowledge. He took this name, meaning 'Lord of Gifts'.|Annatar|Mairon|Gorthaur|Thu|3",
+"After the War of Wrath, one Silmaril sailed the sky with Earendil and one was cast into a fiery chasm with Maedhros. This last surviving son of Feanor threw the third into the sea.|Maglor|Celegorm|Amras|Curufin|3",
+"Earendil the Mariner bore a Silmaril across the heavens upon this ship, whose name means 'Foam-flower'. He built it with the aid of Cirdan the Shipwright.|Vingilot|Alcarondas|Earrame|Hirilonde|3",
+"Numenor's final king took Sauron captive, then at his urging built a temple to Melkor and sailed the Great Armament against Valinor. Name this king.|Ar-Pharazon|Tar-Palantir|Ar-Gimilzor|Tar-Minyatur|3",
+"Two of the five Istari went into the East and never returned. One was Pallando. Name the other, who was chosen by the Vala Orome.|Alatar|Aiwendil|Curumo|Olorin|3",
+"Gandalf told Faramir that he had many names in many countries: Mithrandir among the Elves, Tharkun to the Dwarves. What was he called in the South?|Incanus|Olorin|Curunir|Greyhame|3",
+"Fleeing the fall of Gondolin, Glorfindel of the House of the Golden Flower fought a Balrog to the death at this mountain pass, whose name means 'Eagles' Cleft'.|Cirith Thoronath|Cirith Ungol|Cirith Gorgor|Cirith Ninniach|3",
+"The Dwarves of Durin's line claimed the greatest of the Seven was given by the Elven-smiths directly to this King of Khazad-dum. It passed down his line until Sauron took it from Thrain II in Dol Guldur.|Durin III|Durin VI|Thror|Dain I|3",
+"Treebeard sang longingly of a lost Entwife he once loved. Her name meant 'slender-beech', and he called her Wandlimb the lightfooted.|Fimbrethil|Bregalad|Finglas|Fladrif|3",
+"At his Council, Elrond named Tom Bombadil by this Sindarin title meaning 'oldest and fatherless'. The Dwarves called him Forn and Northern Men called him Orald.|Iarwain Ben-adar|Mithrandir|Tinuviel|Aiwendil|3",
+"Before the Downfall, the last Lord of Andunie sailed secretly into the West to plead with the Valar and was never heard of again. His son Elendil escaped the drowning with nine ships.|Amandil|Valandil|Arvedui|Earendur|3",
+"Galadriel's father was Finarfin of the Noldor. Her mother was a Telerin princess of Alqualonde and daughter of King Olwe. Name her.|Earwen|Nerdanel|Anaire|Elenwe|3"
+]);

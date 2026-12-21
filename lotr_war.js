@@ -1,0 +1,41 @@
+window.QB = window.QB || {}; window.QH = window.QH || {};
+window.QB.lotr_war = (window.QB.lotr_war||[]).concat([
+"From which black tower in the ring of Isengard does Saruman rule?|Orthanc|Barad-dur|Cirith Ungol|Dol Guldur",
+"On which ancient hilltop do the Nazgul attack Frodo and stab him with a Morgul-blade?|Weathertop|Amon Hen|Bree-hill|Caradhras",
+"What is the name of the giant spider who guards the pass of Cirith Ungol?|Shelob|Ungoliant|Glaurung|Carcharoth",
+"What is the real first name of the treacherous counsellor of Theoden known as Wormtongue?|Grima|Gamling|Hama|Grimbold",
+"In which Dwarf kingdom does Gandalf fall while fighting the Balrog?|Moria|Erebor|The Iron Hills|Belegost",
+"What is the name of the fortress at the mouth of Helm's Deep?|The Hornburg|Dunharrow|Edoras|Aglarond",
+"Who slays Smaug with the Black Arrow over Lake-town?|Bard|Thorin|Thranduil|Dain",
+"What river do the Ents unleash to flood the ring of Isengard?|The Isen|The Entwash|The Snowbourn|The Anduin",
+"In the films, which Uruk-hai leader shoots Boromir at Amon Hen?|Lurtz|Ugluk|Gothmog|Shagrat",
+"Who strikes the killing blow on the Witch-king at the Battle of the Pelennor Fields?|Eowyn|Eomer|Faramir|Imrahil",
+"What was Gollum's name before the Ring corrupted him?|Smeagol|Deagol|Gorbag|Snaga",
+"Once called Minas Ithil, what city became the stronghold of the Nazgul?|Minas Morgul|Dol Guldur|Cirith Ungol|Barad-dur",
+"By what name is Saruman known to the ruffians when he takes over the Shire?|Sharkey|Lotho|Ted Sandyman|Bill Ferny",
+"What is the name of the great wolf-headed battering ram that breaks the gate of Minas Tirith?|Grond|Glamdring|Orcrist|Narsil",
+"Which Dark Lord of the First Age was Sauron's master?|Morgoth|Ungoliant|Gothmog|Durin's Bane",
+"What are the huge elephant-like beasts ridden by the Haradrim at the Pelennor Fields?|Mumakil|Wargs|Fell beasts|Kine of Araw"
+]);
+window.QH.lotr_war = (window.QH.lotr_war||[]).concat([
+"In the books, which Uruk-hai captain leads the orcs carrying off Merry and Pippin and is slain in single combat by Eomer?|Ugluk|Grishnakh|Lurtz|Lugdush|2",
+"Which two orc captains quarrel over Frodo's mithril shirt, causing their troops to slaughter each other in the Tower of Cirith Ungol?|Shagrat and Gorbag|Ugluk and Grishnakh|Lugdush and Mauhur|Bolg and Azog|2",
+"Which Lieutenant of the Tower of Barad-dur rides out to parley with Aragorn and Gandalf before the Black Gate?|The Mouth of Sauron|Gothmog|Khamul|The Witch-king|2",
+"Which High King of the Noldor led the Elves of the Last Alliance alongside Elendil?|Gil-galad|Thranduil|Oropher|Elrond|2",
+"On what plain before the Black Gate was the great battle of the Last Alliance fought, whose dead later lay in the Dead Marshes?|Dagorlad|Gorgoroth|Udun|Lithlad|2",
+"In the books, who kills Saruman, and where?|Wormtongue, at Bag End|Gandalf, at Orthanc|Merry, at Bywater|Treebeard, at Isengard|2",
+"In the Second Age, Sauron took a fair form and taught the Elven-smiths of Eregion under Celebrimbor the craft of ring-making. By what name, meaning 'Lord of Gifts', did he call himself?|Annatar|Curunir|Olorin|Aiwendil|3",
+"After the Witch-king's forces were broken at the Battle of Fornost in TA 1975, he fled into the dark. Which Elf-lord then foretold that he would not fall by the hand of man?|Glorfindel|Elrond|Cirdan|Gildor|3",
+"For centuries of the Third Age the Lord of the Nazgul ruled a cold northern realm from Carn Dum, warring on Arthedain until its fall. Name this realm.|Angmar|Rhudaur|Cardolan|Forochel|3",
+"Second of the Nine after the Witch-king, Unfinished Tales names him the Black Easterling. He commanded Dol Guldur and is the Nazgul who comes asking for Baggins at Farmer Maggot's in the books.|Khamul|Herumor|Ulfang|Gothmog|3",
+"In The Hobbit, the goblin host at the Battle of Five Armies is led by this son of Azog, whose bodyguard is crushed when Beorn joins the fray and slays him.|Bolg|Golfimbul|The Great Goblin|Azog|3",
+"At the Battle of Greenfields in TA 2747, Bandobras 'Bullroarer' Took knocked the head off this goblin chieftain, which flew a hundred yards into a rabbit hole.|Golfimbul|Bolg|Grishnakh|Shagrat|3",
+"Fought on 3 November 3019, this was the last battle of the War of the Ring. About seventy ruffians died and nineteen hobbits were killed as Merry and Pippin led the Shire against Sharkey's men.|Battle of Bywater|Battle of Greenfields|Battle of Frogmorton|Battle of Hobbiton|3",
+"In TA 1980 the Dwarves of Khazad-dum delved too deep for mithril and woke a Balrog. It slew their king, earning the name Durin's Bane. Which king was its first royal victim?|Durin VI|Thrain I|Dain I|Thror|3",
+"Just two years into the Third Age, Isildur's company was ambushed by orcs near the Anduin, and the One Ring slipped from his finger as he swam. Name this disaster.|Disaster of the Gladden Fields|Battle of Celebrant|Battle of the Camp|Battle of Dagorlad|3",
+"In TA 2799 the War of the Dwarves and Orcs ended in a great battle before the East-gate of Moria, where in the books young Dain Ironfoot slew Azog. Name the battle.|Battle of Azanulbizar|Battle of Dale|Battle of Fornost|Battle of Celebrant|3",
+"Shelob is called the last child of this ancient spider-being, who helped Morgoth destroy the Two Trees of Valinor and then turned on him over the Silmarils.|Ungoliant|Thuringwethil|Draugluin|Glaurung|3",
+"In the books, not Eomer but this lord of the Westfold arrives at dawn with Gandalf and about a thousand foot-soldiers to break Saruman's siege of Helm's Deep.|Erkenbrand|Elfhelm|Grimbold|Hama|3",
+"In the books, the orcs fleeing Helm's Deep run into a dark wood that had appeared in the valley overnight and are never seen again. What tree-like beings form this wood?|Huorns|Ents|Woses|Old Forest willows|3",
+"In the books, after the Witch-king falls on the Pelennor, this Lieutenant of Minas Morgul takes command of Mordor's host and throws in the Easterlings and Haradrim.|Gothmog|Khamul|Lugdush|Bolg|3"
+]);

@@ -1,0 +1,41 @@
+window.QB = window.QB || {}; window.QH = window.QH || {};
+window.QB.lotr_geo = (window.QB.lotr_geo||[]).concat([
+"What is the name of the inn in Bree where the hobbits first meet Strider?|The Prancing Pony|The Green Dragon|The Ivy Bush|The Golden Perch",
+"Which haunted swamp, where faces of the dead gleam under the water, does Gollum lead Frodo and Sam through?|The Dead Marshes|The Midgewater Marshes|The Nindalf|The Entwash",
+"Rivendell is the English name of Elrond's house. What is its Elvish name?|Imladris|Caras Galadhon|Mithlond|Edhellond",
+"What is the name of King Theoden's golden hall in Edoras?|Meduseld|Dunharrow|Aglarond|The Hornburg",
+"What is the name of Saruman's black tower inside the Ring of Isengard?|Orthanc|Barad-dur|Cirith Ungol|Minas Morgul",
+"Which Rohirrim fortress, containing the Hornburg, is attacked by Saruman's Uruk-hai at night?|Helm's Deep|Dunharrow|Edoras|Aldburg",
+"The Lonely Mountain, where Smaug guarded the dwarves' treasure, is known by what Elvish name?|Erebor|Ered Luin|Orodruin|Celebdil",
+"On which hill do the Nazgul attack the hobbits and stab Frodo with a Morgul-blade?|Weathertop|Amon Hen|The Barrow-downs|Caradhras",
+"From which harbor do Frodo, Bilbo, Gandalf and the Elves sail into the West at the end of the story?|The Grey Havens|Dol Amroth|Pelargir|Edhellond",
+"Which mountain, called the Redhorn, does the Fellowship fail to cross in the snow before entering Moria?|Caradhras|Fanuidhol|Methedras|Mount Gundabad",
+"In which ancient forest do Merry and Pippin escape the Orcs and meet Treebeard?|Fangorn|Mirkwood|The Old Forest|Chetwood",
+"In The Hobbit, which town built on stilts on the Long Lake is set ablaze by Smaug?|Lake-town|Dale|Bree|Tharbad",
+"What are the two colossal carved statues of ancient kings on the Anduin that mark Gondor's old northern border?|The Argonath|The Morannon|Amon Hen|Sarn Gebir",
+"What is the name of the pass into Mordor guarded by the giant spider Shelob?|Cirith Ungol|Minas Morgul|Cirith Gorgor|Udun",
+"Which white city of Gondor is built in seven tiered levels against Mount Mindolluin?|Minas Tirith|Osgiliath|Minas Ithil|Dol Amroth",
+"Which ruined former capital of Gondor straddles the Anduin and is defended by Faramir's men?|Osgiliath|Pelargir|Cair Andros|Dol Amroth"
+]);
+window.QH.lotr_geo = (window.QH.lotr_geo||[]).concat([
+"In Lothlorien, what is the name of the city of Galadriel and Celeborn, built high in the great mallorn trees?|Caras Galadhon|Cerin Amroth|Egladil|Ost-in-Edhil|2",
+"In which chamber of Moria does the Fellowship find Balin's tomb and the tattered record book of his colony?|The Chamber of Mazarbul|The Twenty-first Hall|Durin's Tower|The Endless Stair|2",
+"At the ford of which river are the Ringwraiths swept away by a flood as Frodo reaches the borders of Rivendell?|Bruinen|Hoarwell|Baranduin|Greyflood|2",
+"Mount Doom rises from which barren volcanic plateau in the northwest of Mordor?|Gorgoroth|Nurn|Udun|Lithlad|2",
+"Crickhollow, the house Frodo pretends to move to, lies in which land just east of the Brandywine River?|Buckland|The Marish|Tookland|Westmarch|2",
+"In the books, the Silverlode flows out of Dimrill Dale through Lothlorien to join the Anduin. What is its Elvish name?|Celebrant|Nimrodel|Gladden|Limlight|2",
+"Michel Delving on the White Downs is the chief township of the Shire. It lies in the same one of the Shire's four divisions as Hobbiton. Which division is it?|Westfarthing|Eastfarthing|Southfarthing|Northfarthing|3",
+"Above the Falls of Rauros, the Anduin splits around a sheer, pinnacled island on which no man or beast was said ever to have set foot. It is flanked by Amon Hen and Amon Lhaw. Name it.|Tol Brandir|Cair Andros|The Carrock|Tol Falas|3",
+"After passing the Argonath, the Fellowship crosses the lake Nen Hithoel. At its southern end the river thunders over great falls, toward which Boromir's funeral boat is sent. Name those falls.|Rauros|Sarn Gebir|Ethir Anduin|The Fords of Isen|3",
+"The faces in the Dead Marshes are of Men, Elves and Orcs slain in a great battle at the end of the Second Age, whose graves the marshes later crept over. On this plain before Mordor the Last Alliance defeated Sauron's host. What is it called?|Dagorlad|The Pelennor Fields|The Field of Celebrant|The Nindalf|3",
+"Above Harrowdale, a zigzag road lined with ancient Pukel-men statues climbs to a mountain refuge of the Rohirrim. Beyond it lies the Dimholt and the door to the Paths of the Dead. Name this refuge.|Dunharrow|The Hornburg|Aglarond|Aldburg|3",
+"Emerging from the Paths of the Dead, Aragorn rides to a hill crowned by a great black stone said to have been brought from Numenor by Isildur. There he summons the Oathbreakers to fulfil their oath. Name the hill.|Erech|Calembel|Ethring|Linhir|3",
+"Founded in the Second Age by the Faithful of Numenor, this ancient haven on the lower Anduin is where Aragorn and the Army of the Dead seize the Corsairs' black fleet. Name it.|Pelargir|Dol Amroth|Edhellond|Linhir|3",
+"On the western shore of Numenor stood a city whose Lords, including Amandil, stayed loyal friends of the Elves. Elendil descended from this line. Name the city.|Andunie|Romenna|Armenelos|Eldalonde|3",
+"In the Second Age, Celebrimbor and the Elven-smiths forged the Rings of Power in this city of Eregion, not far from the West-gate of Moria. Sauron later laid it waste. Name it.|Ost-in-Edhil|Nargothrond|Gondolin|Annuminas|3",
+"Faramir brings Frodo and Sam blindfolded to this hidden refuge in Ithilien, a cave behind a curtain of falling water that faces west. Its name means Window of the Sunset. Name it.|Henneth Annun|Cair Andros|Amon Anwar|Emyn Arnen|3",
+"Inside Mount Doom, the One Ring was forged in a fiery chamber whose door is reached by a road running from Barad-dur. Its name means Chambers of Fire. Name it.|Sammath Naur|Udun|Durthang|Carach Angren|3",
+"The ruined watchtower atop Weathertop once housed the chief palantir of the North Kingdom. What was the tower called, a name meaning Hill of the Wind?|Amon Sul|Amon Hen|Amon Lhaw|Amon Din|3",
+"Before the Nazgul seized it in the Third Age, Minas Morgul was Isildur's city, the Tower of the Rising Moon. What was its original name?|Minas Ithil|Minas Anor|Annuminas|Fornost|3",
+"Behind the Hornburg lie vast shining caverns that Gimli praises to Legolas. After the War, Gimli brings dwarves from Erebor to dwell there and becomes their lord. Name the caverns.|Aglarond|Nogrod|Belegost|Menegroth|3"
+]);
