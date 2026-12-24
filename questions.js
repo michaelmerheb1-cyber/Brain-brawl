@@ -238,8 +238,7 @@ an_shonen:[
 "3|In JoJo's Bizarre Adventure, what can Dio's Stand, The World, do?|Stop time|Read minds|Swap bodies|Erase space",
 "3|In Hunter x Hunter, Hisoka's Bungee Gum has the properties of rubber and what else?|Gum|Steel|Fire|Glue",
 "4|Where was Gol D. Roger born, and also put to death?|Loguetown|Water 7|Alabasta|Dressrosa",
-"4|In Fullmetal Alchemist: Brotherhood, Wrath hides a special power behind his eyepatch. What is his public job?|Führer of Amestris|Head of the State Library|Mayor of Resembool|Army doctor",
-"4|In Bleach, what is the name of Ichigo's sword, and the old man who lives inside it?|Zangetsu|Senbonzakura|Zabimaru|Hyorinmaru"],
+"4|In Fullmetal Alchemist: Brotherhood, Wrath hides a special power behind his eyepatch. What is his public job?|Führer of Amestris|Head of the State Library|Mayor of Resembool|Army doctor"],
 dc_bat:[
 "1|In Batman Begins, which secret order trains Bruce Wayne in a mountain monastery?|The League of Shadows|The Court of Owls|The League of Assassins|The Order of St. Dumas",
 "1|In Batman Begins, what is the military prototype vehicle that becomes the Batmobile called?|The Tumbler|The Batpod|The Bat|The Batwing",
@@ -333,9 +332,7 @@ dc_comic:[
 "3|Which composer wrote the pounding four-note theme for The Batman (2022)?|Michael Giacchino|Hans Zimmer|Danny Elfman|Ludwig Goransson",
 "3|In 2022, Warner Bros. shelved which nearly finished DC movie for a tax write-off?|Batgirl|Blue Beetle|Static Shock|Wonder Twins",
 "4|Christopher Reeve bulked up for Superman with a trainer who was also the body of a famous movie villain. Which villain?|Darth Vader|The Terminator|Jaws|The Predator",
-"3|Which actor won an Oscar after his death for playing the Joker?|Heath Ledger|Jack Nicholson|Cesar Romero|Joaquin Phoenix",
-"3|Hans Zimmer built the Joker's nerve-jangling theme in The Dark Knight mostly around one long note on which instrument?|Cello|Tuba|Harp|Trumpet",
-"3|The 1978 Superman film paid which star about 3.7 million dollars, plus a share of the profits, for less than 20 minutes on screen?|Marlon Brando|Gene Hackman|Glenn Ford|Christopher Reeve"],
+"3|Hans Zimmer built the Joker's nerve-jangling theme in The Dark Knight mostly around one long note on which instrument?|Cello|Tuba|Harp|Trumpet"],
 dc_film:[
 "1|In Wonder Woman (2017), which actor plays American pilot Steve Trevor?|Chris Pine|Chris Evans|Chris Hemsworth|Armie Hammer",
 "1|In Wonder Woman (2017), what is the name of Diana's hidden island home?|Themyscira|Atlantis|Kahndaq|Krypton",
@@ -474,8 +471,7 @@ dc_vil:[
 "3|Zod's fierce second-in-command in Man of Steel beats up soldiers in Smallville. What is her name?|Faora|Ursa|Lara|Thara",
 "3|Which actor plays mob boss Carmine Falcone in 2022's The Batman?|John Turturro|Mark Strong|Tom Wilkinson|Eric Roberts",
 "3|In Batman (1989), what does the Joker ask while watching Batman's gadgets at work?|'Where does he get those wonderful toys?'|'Why so serious?'|'Who made that man so angry?'|'Can I borrow that some time?'",
-"4|In Batman Begins, the old man calling himself Ra's al Ghul is a decoy. Which Japanese star plays him?|Ken Watanabe|Hiroyuki Sanada|Koji Yakusho|Tadanobu Asano",
-"4|What is the name of the giant alien starfish in The Suicide Squad?|Starro|Mongal|Asteria|Cosmo"],
+"4|In Batman Begins, the old man calling himself Ra's al Ghul is a decoy. Which Japanese star plays him?|Ken Watanabe|Hiroyuki Sanada|Koji Yakusho|Tadanobu Asano"],
 lotr_fel:[
 "1|In the film, what false name does Frodo give at the inn in Bree?|Underhill|Hornblower|Burrows|Sandyman",
 "1|Which two hobbits steal and set off the giant dragon firework at Bilbo's party?|Merry and Pippin|Sam and Frodo|Sam and Rosie|Bilbo and Frodo",
@@ -831,7 +827,6 @@ mv_film:[
 "3|Pepper Potts frames Tony's old arc reactor with a message. What does it say?|'Proof that Tony Stark has a heart'|'Love you 3000'|'I am Iron Man'|'Break glass in emergency'",
 "4|Steve Rogers and Peggy Carter finally get their dance at the end of Endgame. Which 1940s song is playing?|It's Been a Long, Long Time|Moonlight Serenade|I'll Be Seeing You|We'll Meet Again",
 "4|In Thor, the banished god lands near a tiny New Mexico town. What is it called?|Puente Antiguo|Truth or Consequences|Santo Marco|Los Diablos",
-"4|In Infinity War, how many possible futures does Doctor Strange say he has looked at?|14,000,605|1,000,001|10,000,000|7,999,999",
 "3|In Avengers: Infinity War, what must Thanos give up on Vormir to get the Soul Stone?|Someone he loves|His left hand|His memory|His throne",
 "3|In Infinity War, what odd gift does Rocket hand Thor from his pocket?|A robotic eye|A metal hand|A tiny hammer|A stolen crown"],
 mv_hero:[
@@ -929,8 +924,7 @@ mv_vil:[
 "3|At the start of Civil War, which villain blows himself up in Lagos?|Crossbones|Klaue|Batroc|Baron Strucker",
 "3|Which giant henchman of Thanos loses an arm to Wong's portal in New York?|Cull Obsidian|Corvus Glaive|Ebony Maw|Korath",
 "4|In Thor: Ragnarok, Skurge shows off two rifles he brought home from Texas. What are their names?|Des and Troy|Smith and Wesson|Bonnie and Clyde|Thunder and Lightning",
-"4|In Captain America: The First Avenger, Red Skull steals the Tesseract from a church in which country?|Norway|Germany|Austria|Poland",
-"4|In Iron Man, which boss at Stark Industries turns out to have ordered Tony's kidnapping?|Obadiah Stane|Justin Hammer|Aldrich Killian|Quentin Beck"],
+"4|In Captain America: The First Avenger, Red Skull steals the Tesseract from a church in which country?|Norway|Germany|Austria|Poland"],
 mv_xmen:[
 "1|In the Fox X-Men films, what is the name of the team's supersonic jet?|The Blackbird|The Quinjet|The Milano|The Velocity",
 "1|In Spider-Man: Into the Spider-Verse, Miles Morales's Uncle Aaron is secretly which villain?|The Prowler|Tombstone|Scorpion|Kingpin",
@@ -979,8 +973,6 @@ mv_xmen:[
 "3|Across the Spider-Verse's villain is a man covered in portals. What does he call himself?|The Spot|The Hole|The Void|Portal Man",
 "4|In Logan, the pale mutant who can sniff out other mutants helps care for Professor X. What is his name?|Caliban|Pyro|Toad|Leech",
 "4|In Across the Spider-Verse, what is the Spot's real name?|Jonathan Ohnn|Aaron Davis|Miguel O'Hara|Norman Webb",
-"3|In the first X-Men film, on which New York landmark does Magneto build his mutant-making machine?|The Statue of Liberty|The Empire State Building|The Brooklyn Bridge|Ellis Island",
-"3|In The Amazing Spider-Man, Dr. Curt Connors turns into which villain?|The Lizard|Electro|The Rhino|Mysterio",
 "4|In Spider-Man 3, what sound helps Peter Parker tear off the black suit?|Church bells|A car alarm|Wind chimes|A fire engine"],
 gen:[
 "1|A classic black-and-white soccer ball is stitched from 12 pentagons and how many hexagons?|20|12|18|24",
@@ -2175,8 +2167,7 @@ tech:[
 "4|In 1988 a Cornell student let loose one of the first worms ever to spread across the internet. What was his last name?|Morris|Mitnick|Draper|Poulsen",
 "4|Admiral Grace Hopper's work led to which programming language, still running inside many banks?|COBOL|Fortran|Pascal|BASIC",
 "4|Which Hollywood star co-patented a radio-guidance idea for torpedoes in 1942 that foreshadowed Wi-Fi and Bluetooth?|Hedy Lamarr|Ava Gardner|Rita Hayworth|Greta Garbo",
-"4|What was the first .com domain ever registered, on March 15, 1985?|symbolics.com|ibm.com|xerox.com|apple.com",
-"3|Which company's PARC lab built the first computer with windows, icons and a mouse, years before Apple's Macintosh?|Xerox|IBM|Kodak|Polaroid"],
+"4|What was the first .com domain ever registered, on March 15, 1985?|symbolics.com|ibm.com|xerox.com|apple.com"],
 word:[
 "1|Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi",
 "1|In the NATO phonetic alphabet used by pilots and soldiers, which word stands for the letter Q?|Quebec|Queen|Quiet|Quartz",
@@ -2245,7 +2236,6 @@ word:[
 "4|Thomas Bowdler's 1818 Family Shakespeare stripped out every passage he considered unfit to be read aloud to women and children, giving English which verb for prudish censorship?|Bowdlerize|Grangerize|Spoonerize|Mesmerize",
 "2|Brunch, smog and spork each blend two words into one. What is that kind of word called?|Portmanteau|Acronym|Palindrome|Anagram",
 "2|What is the name for the three dots that trail off at the end of a sentence...|Ellipsis|Ampersand|Umlaut|Tilde",
-"2|A sentence like 'The quick brown fox jumps over the lazy dog' uses every letter of the alphabet. What is it called?|A pangram|A palindrome|An anagram|A haiku",
 "3|Which of these words has three double letters in a row?|Bookkeeper|Committee|Mississippi|Successful",
 "3|The word salary comes from the Latin word for which kitchen staple?|Salt|Bread|Honey|Wine",
 "3|Which Japanese word describes buying books and letting them pile up unread?|Tsundoku|Ikigai|Wabi-sabi|Komorebi",
