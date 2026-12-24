@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){try{var s=Math.min(screen.width,screen.height),q=location.search;if(s<=540&&matchMedia("(pointer:coarse)").matches&&!/[?&]join=/.test(q)&&!sessionStorage.getItem("bb_join"))location.replace("mobile.html"+(q?q+"&":"?")+"v=1798097993"+location.hash)}catch(e){}})()</script>
+<script>(function(){try{var s=Math.min(screen.width,screen.height),q=location.search;if(s<=540&&matchMedia("(pointer:coarse)").matches&&!/[?&]join=/.test(q)&&!sessionStorage.getItem("bb_join"))location.replace("mobile.html"+(q?q+"&":"?")+"v=1798098675"+location.hash)}catch(e){}})()</script>
 <meta charset="utf-8">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Brain Brawl</title>
@@ -184,12 +184,12 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
 </header>
 <main id="app"><div class="screen"><h2>Loading questions…</h2></div></main>
 <canvas id="cf"></canvas>
-<script>window.BB_SNDV="024dd672";window.BB_VER="1798097993"</script>
-<script src="peerjs.min.js?v=1798097993"></script>
-<script src="p2p.js?v=1798097993"></script>
-<script src="qr.js?v=1798097993"></script>
-<script src="sound.js?v=1798097993"></script>
-<script src="questions.js?v=1798097993"></script>
+<script>window.BB_SNDV="024dd672";window.BB_VER="1798098675"</script>
+<script src="peerjs.min.js?v=1798098675"></script>
+<script src="p2p.js?v=1798098675"></script>
+<script src="qr.js?v=1798098675"></script>
+<script src="sound.js?v=1798098675"></script>
+<script src="questions.js?v=1798098675"></script>
 <script>
 {
 const QZ=window.QZ||{};const MOBILE=!!window.BB_MOBILE;if(MOBILE)document.body.classList.add("m");
@@ -201,11 +201,14 @@ const CATS=[
   ["lotr_fel","LOTR: Fellowship of the Ring","#5f8a2e"],["lotr_war","LOTR: The Two Towers","#8f2323"],["lotr_geo","LOTR: Return of the King","#2f7d6d"],["lotr_lore","LOTR: The Hobbit Movies","#b8901f"],["lotr_film","LOTR: Cast & Behind the Scenes","#54459e"],
  ["mv_film","Marvel: Infinity Saga Movies","#e62429"],["mv_hero","Marvel: MCU Heroes","#c81d3a"],["mv_vil","Marvel: MCU Villains","#8a1424"],["mv_comic","Marvel: Multiverse Saga Movies","#d9480f"],["mv_xmen","Marvel: X-Men & Spider-Man Movies","#e8800c"],
  ["dc_bat","DC: Batman Movies","#3a3d5c"],["dc_jl","DC: Superman & Justice League Movies","#1c5fd6"],["dc_vil","DC: Movie Villains","#5c2a9d"],["dc_film","DC: Wonder Woman, Aquaman & More","#0b7a9e"],["dc_comic","DC: Cast & Behind the Scenes","#3949ab"],
- ["an_shonen","Anime: Shonen Legends","#f0517a"],["an_dark","Anime: Dark & Epic","#7a2e52"],["an_film","Anime: Ghibli & Films","#2f9e60"],["an_new","Anime: 2020s Hits","#d6336c"],["an_ind","Anime: Studios, Voices & Theme Songs","#a61e4d"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"]
+ ["an_shonen","Anime: Shonen Legends","#f0517a"],["an_dark","Anime: Dark & Epic","#7a2e52"],["an_film","Anime: Ghibli & Films","#2f9e60"],["an_new","Anime: 2020s Hits","#d6336c"],["an_ind","Anime: Studios, Voices & Theme Songs","#a61e4d"],["word","Words & Slang","#c2255c"],["myth","Mythology","#9c36b5"],["art","Books & Art","#a0522d"],
+ ["sw","Star Wars Movies","#3d4663"],["hp","Harry Potter Movies","#7f1d3a"],["dis","Disney & Pixar","#1971c2"],["hor","Horror Movies","#5f1a1a"],["sit","Sitcoms & Comedies","#e67700"],
+ ["poke","Pokémon & Nintendo","#d6336c"],["card","Cards, Casino & Board Games","#087f5b"],["nfl","Football","#1b4d8f"],["nba","Basketball","#d9480f"],["car","Cars & Motors","#495057"],
+ ["hip","Hip-Hop & Rap","#6741d9"],["usa","US History & Presidents","#a61e4d"],["body","Human Body","#e03131"],["brand","Brands & Business","#0b7285"],["nost","90s & 2000s Throwbacks","#c2410c"],["mich","Michigan & Detroit","#0c5d8f"]
 ].filter(c=>(QZ[c[0]]||[]).length);
 /* levels: 1 easy, 2 medium, 3 hard, 4 expert */
 const BANK=Object.fromEntries(CATS.map(c=>[c[0],QZ[c[0]].map(r=>{const s=r.slice(2);const p=s.split("|");return{s,d:+r[0],h:hash(p[0]),a:famOf(c[0])+"|"+p[1].toLowerCase().replace(/^(the|a|an) /,"").replace(/[^a-z0-9]/g,"")}})]));
-function famOf(k){return /^(lotr|mv|dc|an)_/.test(k)?k.split("_")[0]:k}
+function famOf(k){return /^(lotr|mv|dc|an)_/.test(k)?k.split("_")[0]:{spo:"sport",nfl:"sport",nba:"sport",his:"hist",usa:"hist",vg:"game",poke:"game",mov:"film",hor:"film",dis:"film",sw:"film",hp:"film"}[k]||k}
 const ANS=new Map(CATS.flatMap(c=>BANK[c[0]].map(o=>[o.h,o.a])));
 function hash(t){let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=(a*33)^c;b=(b*31)^c}return(a>>>0).toString(36)+((b>>>0)%1296).toString(36)}
 const MULT={1:1,2:1.5,3:2,4:2.5};const DN={1:["Easy","#1f9d55"],2:["Medium","#d98a00"],3:["Hard","#e03131"],4:["Expert","#8a1c9c"]};
@@ -223,7 +226,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const rnd=()=>{try{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}catch(e){return Math.random()}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* saved on the device; if saving is refused, at least remembered until the page closes */
-const MEM={};const store={get(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem("bb_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("bb_"+k,JSON.stringify(v));delete MEM[k]}catch(e){MEM[k]=v}}};
+const MEM={};let SL=null;const store={get(k,d){if(k in MEM)return MEM[k];try{const v=localStorage.getItem("bb_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(k==="seen2")SL=v;try{localStorage.setItem("bb_"+k,JSON.stringify(v));delete MEM[k]}catch(e){MEM[k]=v}}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 const uid=()=>Math.random().toString(36).slice(2,10);
 const initials=n=>esc(String(n).trim().slice(0,1).toUpperCase()||"?");
@@ -285,7 +288,7 @@ function cfStep(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.x+=p.
 /* settings */
 const S={diff:LV[store.get("diff","easy")]?store.get("diff","easy"):"easy",style:store.get("style","solo"),rounds:store.get("rounds",5),mode:"solo",cats:new Set(store.get("cats",CATS.map(c=>c[0])).filter(k=>CM[k])),n:store.get("n",15),t:store.get("t",20),players:[],qs:[],i:0,phase:"",timer:null};S.jnet=!!store.get("jnet",false);S.steal=store.get("steal",true);S.extra=store.get("extra",true);
 if(!S.cats.size)CATS.forEach(c=>S.cats.add(c[0]));
-{const known=store.get("known",CATS.map(c=>c[0]).filter(k=>k!=="marvel"&&k!=="dc"));CATS.forEach(c=>{if(!known.includes(c[0]))S.cats.add(c[0])});store.set("known",CATS.map(c=>c[0]));store.set("cats",[...S.cats])}
+{const known=store.get("known",CATS.map(c=>c[0]).filter(k=>k!=="marvel"&&k!=="dc"));if(known.filter(k=>CM[k]).every(k=>S.cats.has(k)))CATS.forEach(c=>S.cats.add(c[0]));store.set("known",CATS.map(c=>c[0]));store.set("cats",[...S.cats])}
 let localNames=store.get("names",[]);
 
 /* room */
@@ -354,7 +357,7 @@ function home(){
 
 /* ---------- setup ---------- */
 function setup(){
- endRun();S.phase="setup";SND.music("menu");
+ endRun();SL=null;S.phase="setup";SND.music("menu");
  const allOn=S.cats.size===CATS.length;
  const NET=P2P||!MOBILE;if(S.mode==="jeop"&&!NET)S.jnet=false;
  const isNet=S.mode==="party"||S.mode==="race"||(S.mode==="jeop"&&S.jnet);
@@ -371,7 +374,7 @@ function setup(){
  </div>
  <div class="panel">
   ${S.mode==="jeop"?"":`<div class="lbl">Difficulty</div><div class="row" id="dRow">${[["easy","Easy"],["medium","Medium"],["hard","Hard"],["mix","Mix"]].map(([v,l])=>`<button class="chip ${S.diff===v?"on":""}" data-v="${v}">${l}</button>`).join("")}</div>`}
-  <div class="row qp" id="qp"><span class="lbl" style="margin:0">Quick picks</span>${[["lotr_","Lord of the Rings"],["mv_","Marvel"],["dc_","DC"],["an_","Anime"]].map(([g,l])=>`<button class="chip" data-g="${g}">${l}</button>`).join("")}</div>
+  <div class="row qp" id="qp"><span class="lbl" style="margin:0">Quick picks</span>${[["lotr_","Lord of the Rings"],["mv_","Marvel"],["dc_","DC"],["an_","Anime"],["mov,tv,hor,dis,sit,sw,hp","Screen"],["spo,nfl,nba,car,mich","Sports & Detroit"]].map(([g,l])=>`<button class="chip" data-g="${g}">${l}</button>`).join("")}</div>
   ${S.mode==="jeop"||S.mode==="solo"?"":S.mode==="local"?`<div class="lbl">Rounds (one question per player each round)</div>
   <div class="row" id="rRow">${[3,5,8,10].map(v=>`<button class="chip ${S.rounds==v?"on":""}" data-v="${v}">${v}</button>`).join("")}</div>`:`<div class="lbl">${S.mode==="race"?"Questions per player":"Questions per game"}</div>
   <div class="row" id="nRow">${[10,15,20,30].map(v=>`<button class="chip ${S.n==v?"on":""}" data-v="${v}">${v}</button>`).join("")}</div>`}
@@ -392,7 +395,7 @@ function setup(){
   $("#go").textContent=few?(localNames.length?"Add one more player":minP>1?"Add 2 players to start":"Add a player to start"):!S.cats.size?"Pick a category":isNet?"Create room":"Start game";
   store.set("cats",[...S.cats]);
  };
- document.querySelectorAll("#qp .chip").forEach(b=>b.onclick=()=>{S.cats=new Set(CATS.map(c=>c[0]).filter(k=>k.startsWith(b.dataset.g)));upd();const f=document.querySelector(`.cat[data-k^="${b.dataset.g}"]`);if(f)f.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"})});
+ document.querySelectorAll("#qp .chip").forEach(b=>b.onclick=()=>{const ks=b.dataset.g.split(",");S.cats=new Set(CATS.map(c=>c[0]).filter(k=>ks.length>1?ks.includes(k):k.startsWith(ks[0])));upd();const f=document.querySelector(`.cat[data-k="${[...S.cats][0]}"]`);if(f)f.scrollIntoView({block:"nearest",inline:"start",behavior:"smooth"})});
  $("#all").onclick=()=>{if(S.cats.size===CATS.length)S.cats.clear();else CATS.forEach(c=>S.cats.add(c[0]));upd()};
  document.querySelectorAll(".cat[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.cats.has(k)?S.cats.delete(k):S.cats.add(k);upd()});
  const chipRow=(id,key)=>document.querySelectorAll(`#${id} .chip`).forEach(b=>b.onclick=()=>{S[key]=+b.dataset.v;store.set(key,S[key]);document.querySelectorAll(`#${id} .chip`).forEach(x=>x.classList.toggle("on",x===b))});
@@ -419,7 +422,7 @@ const mkPlayer=(id,name)=>({id,name,score:0,streak:0,gain:0,ok:null,ans:null,cor
 const parseQ=(k,o)=>{const [q,a,...w]=o.s.split("|");const ch=shuffle([a,...w]);return{k,q,ch,cor:ch.indexOf(a),d:o.d,h:o.h}};
 /* history: a question counts as seen once it was on screen, in any mode. It is one list for the whole game and is saved on the device.
    NEVER rename or clear "seen2" in an update, and never change hash(): that makes every old question look new again. */
-const seenList=()=>store.get("seen2",[]);const seenCount=()=>{let n=0;seenList().forEach(h=>{if(ANS.has(h))n++});return n};
+const seenList=()=>SL||(SL=store.get("seen2",[]));const seenCount=()=>{let n=0;seenList().forEach(h=>{if(ANS.has(h))n++});return n};
 function markSeen(hs){const set=new Set(hs);store.set("seen2",[...seenList().filter(h=>!set.has(h)),...hs])}
 /* hash -> how long ago (low = longest). In phone games the questions the joined players saw elsewhere count too */
 function seenIdx(){const m=new Map();if(S.net&&R)partyPeers().forEach(x=>{const l=x.presence.sn;if(Array.isArray(l))l.forEach((h,i)=>{if(typeof h==="string"&&ANS.has(h))m.set(h,Math.max(m.get(h)||0,i/1e5))})});seenList().forEach((h,i)=>m.set(h,i+1));return m}
@@ -711,7 +714,7 @@ function finalAnswer(){
 function finalReveal(){
  const F=S.fin,Q=F.Q;S.phase="frev";
  S.players.forEach((p,i)=>{const ok=F.picks[i]===Q.cor;p.gain=ok?F.bets[i]:-F.bets[i];p.score+=p.gain;if(ok)p.correct++});
- show(`<h2>Final Brawl</h2><div class="qcard" style="font-size:clamp(18px,2.4vw,26px)">${esc(Q.q)}<br><br>Answer: ${esc(Q.ch[Q.cor])}</div>
+ show(`<h2>Final Brawl</h2><div class="qcard" style="font-size:clamp(18px,2.4vw,26px)">${esc(Q.q)}<span style="display:block;margin-top:.4em">Answer: ${esc(Q.ch[Q.cor])}</span></div>
   <div class="board" style="margin:0 auto 18px">${S.players.map((p,i)=>`<div class="br"><span class="rk">${F.picks[i]===Q.cor?"✓":"✗"}</span><span class="av" style="background:${colorFor(p.name)}">${initials(p.name)}</span><span class="nm">${esc(p.name)} <small style="opacity:.6">picked ${F.picks[i]==null?"nothing":esc(Q.ch[F.picks[i]])}</small></span><span><span class="sc">${p.score}</span><span class="gn" style="color:${p.gain>=0?"var(--ok)":"#e03131"}">${p.gain>=0?"+":""}${p.gain}</span></span></div>`).join("")}</div>
   <div class="center"><button class="btn big" id="next">Final results</button></div>`);
  Q&&F.picks.some(x=>x===Q.cor)?sfx.ok():sfx.no();
@@ -930,7 +933,7 @@ function nFinalReveal(){
  if(S.phase!=="nfq")return;S.phase="nfrev";clearInterval(S.timer);SND.hush();SND.duck(false);
  const F=S.fin,Q=F.Q;
  S.players.forEach(p=>{const ok=!!p.ans&&p.ans.c===Q.cor;p.ok=ok;p.gain=ok?p.bet:-p.bet;p.score+=p.gain;if(ok)p.correct++});
- show(`<h2>Final Brawl</h2><div class="qcard" style="font-size:clamp(18px,2.4vw,26px)">${esc(Q.q)}<br><br>Answer: ${esc(Q.ch[Q.cor])}</div>
+ show(`<h2>Final Brawl</h2><div class="qcard" style="font-size:clamp(18px,2.4vw,26px)">${esc(Q.q)}<span style="display:block;margin-top:.4em">Answer: ${esc(Q.ch[Q.cor])}</span></div>
   <div class="board" style="margin:0 auto 18px">${S.players.map(p=>`<div class="br"><span class="rk">${p.ok?"✓":"✗"}</span><span class="av" style="background:${colorFor(p.name)}">${initials(p.name)}</span><span class="nm">${esc(p.name)} <small style="opacity:.6">bet ${p.bet}, picked ${p.ans?esc(Q.ch[p.ans.c]):"nothing"}</small></span><span><span class="sc">${p.score}</span><span class="gn" style="color:${p.gain>=0?"var(--ok)":"#e03131"}">${p.gain>=0?"+":""}${p.gain}</span></span></div>`).join("")}</div>
   <div class="center"><button class="btn big" id="next">Final results</button></div>`);
  S.players.some(p=>p.ok)?sfx.ok():sfx.no();
